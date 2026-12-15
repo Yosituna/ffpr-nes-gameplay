@@ -60,3 +60,5 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 - Buff spell amounts, encounter step frequency, treasure chests and monster AI scripts.
 - Shops are rebuilt per shop group by content id; rows a shop no longer uses move to unused group 999.
   Check in game that this hides them cleanly.
+- BepInEx plugin (planned): restore NES unarmed Black Belt/Master attack (Level x 2). PR's hardcoded
+  formula uses Vitality, so with NES starting stats (VIT 20) an early Monk's fists beat Nunchaku.
