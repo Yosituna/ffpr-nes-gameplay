@@ -39,7 +39,7 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 - `data/oldmod/` holds rows from the "NES (Easy)" mode of
   [Origins Normal Mode Rebalancing](https://www.nexusmods.com/finalfantasypixelremaster/mods/20)
   v.27 by randyrobbinsmusic (with work from hpgross, Jikkie and others) that differ from the current
-  PR data: shop stock, encounter weights, Peninsula of Power and South River encounter areas,
+  PR data, plus its NES shop stock per shop group (`shop_stock.json`): encounter weights, Peninsula of Power and South River encounter areas,
   starting stats and equipment, and hit%/magic defense growth. Ask the author before releasing
   anything built from these rows publicly.
 
@@ -58,5 +58,5 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 - Excalibur's NES all-element attack (choice 21): PR's weapon attribute groups are unused, so this
   needs testing first.
 - Buff spell amounts, encounter step frequency, treasure chests and monster AI scripts.
-- Shop rows the NES stock doesn't use are moved to an unused shop group (999). Check in game that this
-  hides them cleanly.
+- Shops are rebuilt per shop group by content id; rows a shop no longer uses move to unused group 999.
+  Check in game that this hides them cleanly.

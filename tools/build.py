@@ -295,14 +295,32 @@ def build_items(T, p, items):
     if p['bottled_faerie_price'] == 'nes':
         it.set(58, buy=50000)
     if p['shop_stock'] == 'nes':
-        prod = T['product']
-        old = load_partial('data/oldmod/product.csv')
-        apply_rows(prod, old)
-        # Old mod's file ended at row 155: hide PR's extra rows by moving them to an unused shop group.
-        last_old = 155
-        for rid, r in prod.rows.items():
-            if int(rid) > last_old:
-                r['group_id'] = '999'
+        build_shop_stock(T['product'], load_json('data/oldmod/shop_stock.json')['groups'])
+
+
+UNUSED_SHOP_GROUP = '999'
+
+
+def build_shop_stock(prod, wanted):
+    """Give each shop group exactly the wanted items, in order.
+
+    Row ids differ between game versions, so shops are matched by group id and items by content id
+    (both stable). A group's existing rows are reused in id order; rows left over move to an unused
+    group so no shop shows them; extra rows are added if a shop needs more than it had.
+    """
+    by_group = collections.defaultdict(list)
+    for rid in sorted(prod.rows, key=int):
+        by_group[prod.rows[rid]['group_id']].append(rid)
+    for gid, contents in wanted.items():
+        rows = by_group.get(gid, [])
+        for i, content in enumerate(contents):
+            if i < len(rows):
+                prod.set(rows[i], content_id=content)
+            else:
+                prod.add({'id': prod.next_id(), 'content_id': content, 'group_id': gid,
+                          'coefficient': 0, 'purchase_limit': 0})
+        for rid in rows[len(contents):]:
+            prod.set(rid, group_id=UNUSED_SHOP_GROUP)
 
 
 def build_encounters(T, p):
