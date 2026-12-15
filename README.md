@@ -25,7 +25,9 @@ the PR behavior are listed in the profile too, so a profile reads as a complete 
    python3 tools/build.py --export "<MagiciteExport>/master" --profile profiles/nes.json --out dist
    ```
 
-3. Copy `dist/FF1 NES Gameplay` into `FINAL FANTASY_Data/StreamingAssets/Magicite/`.
+3. `dist/` is laid out like the game folder: copy (or zip) its `FINAL FANTASY_Data` folder into
+   `steamapps/common/FINAL FANTASY PR`. The mod lands in `StreamingAssets/Magicite/<mod name>/master/`,
+   with `keys/Export.json` listing the tables it changes.
 
 Only rows that change are written, as Magicite partial CSVs with the full header row.
 

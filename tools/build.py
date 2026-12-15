@@ -342,7 +342,8 @@ def main():
     build_items(T, p, nes_items)
     build_encounters(T, p)
 
-    mod_dir = os.path.join(a.out, p['mod_name'])
+    # Lay out the output like an install: unzip into the game folder (steamapps/common/FINAL FANTASY PR).
+    mod_dir = os.path.join(a.out, 'FINAL FANTASY_Data', 'StreamingAssets', 'Magicite', p['mod_name'])
     group_dir = os.path.join(mod_dir, 'master')
     keys, values = [], []
     for name in TABLES:
@@ -353,7 +354,8 @@ def main():
             values.append(rel)
             print(f'{name:20s} {n:4d} rows')
     os.makedirs(os.path.join(group_dir, 'keys'), exist_ok=True)
-    with open(os.path.join(group_dir, 'keys', 'master.json'), 'w', encoding='utf-8') as fh:
+    # Same file name Magicite's own export uses; only the tables this mod changes are listed.
+    with open(os.path.join(group_dir, 'keys', 'Export.json'), 'w', encoding='utf-8') as fh:
         json.dump({'keys': keys, 'values': values}, fh, indent=2)
     print('wrote', mod_dir)
 
