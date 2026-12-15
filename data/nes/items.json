@@ -1,0 +1,2008 @@
+{
+"items": [
+{
+"id": 0,
+"name": "",
+"price": 0
+},
+{
+"id": 1,
+"name": "LUTE   ",
+"price": 0
+},
+{
+"id": 2,
+"name": "CROWN  ",
+"price": 0
+},
+{
+"id": 3,
+"name": "CRYSTAL",
+"price": 0
+},
+{
+"id": 4,
+"name": "HERB   ",
+"price": 0
+},
+{
+"id": 5,
+"name": "KEY    ",
+"price": 0
+},
+{
+"id": 6,
+"name": "TNT    ",
+"price": 0
+},
+{
+"id": 7,
+"name": "ADAMANT",
+"price": 0
+},
+{
+"id": 8,
+"name": "SLAB   ",
+"price": 0
+},
+{
+"id": 9,
+"name": "RUBY   ",
+"price": 0
+},
+{
+"id": 10,
+"name": "ROD    ",
+"price": 0
+},
+{
+"id": 11,
+"name": "FLOATER",
+"price": 0
+},
+{
+"id": 12,
+"name": "CHIME  ",
+"price": 0
+},
+{
+"id": 13,
+"name": "TAIL   ",
+"price": 0
+},
+{
+"id": 14,
+"name": "CUBE   ",
+"price": 0
+},
+{
+"id": 15,
+"name": "BOTTLE ",
+"price": 50000
+},
+{
+"id": 16,
+"name": "OXYALE ",
+"price": 0
+},
+{
+"id": 17,
+"name": "CANOE  ",
+"price": 0
+},
+{
+"id": 18,
+"name": " ",
+"price": 0
+},
+{
+"id": 19,
+"name": " ",
+"price": 0
+},
+{
+"id": 20,
+"name": " ",
+"price": 0
+},
+{
+"id": 21,
+"name": " ",
+"price": 0
+},
+{
+"id": 22,
+"name": "TENT   ",
+"price": 75
+},
+{
+"id": 23,
+"name": "CABIN  ",
+"price": 250
+},
+{
+"id": 24,
+"name": "HOUSE  ",
+"price": 3000
+},
+{
+"id": 25,
+"name": "HEAL@P",
+"price": 60
+},
+{
+"id": 26,
+"name": "PURE@P",
+"price": 75
+},
+{
+"id": 27,
+"name": "SOFT@P  ",
+"price": 800
+},
+{
+"id": 28,
+"name": "Wooden@N",
+"price": 10
+},
+{
+"id": 29,
+"name": "Small @K",
+"price": 5
+},
+{
+"id": 30,
+"name": "Wooden@F",
+"price": 5
+},
+{
+"id": 31,
+"name": "Rapier ",
+"price": 10
+},
+{
+"id": 32,
+"name": "Iron  @H",
+"price": 10
+},
+{
+"id": 33,
+"name": "Short @S",
+"price": 550
+},
+{
+"id": 34,
+"name": "Hand  @X",
+"price": 550
+},
+{
+"id": 35,
+"name": "Scimtar",
+"price": 200
+},
+{
+"id": 36,
+"name": "Iron  @N",
+"price": 200
+},
+{
+"id": 37,
+"name": "Large @K",
+"price": 175
+},
+{
+"id": 38,
+"name": "Iron  @F",
+"price": 200
+},
+{
+"id": 39,
+"name": "Sabre  ",
+"price": 450
+},
+{
+"id": 40,
+"name": "Long  @S",
+"price": 1500
+},
+{
+"id": 41,
+"name": "Great @X",
+"price": 2000
+},
+{
+"id": 42,
+"name": "Falchon",
+"price": 450
+},
+{
+"id": 43,
+"name": "Silver@K",
+"price": 800
+},
+{
+"id": 44,
+"name": "Silver@S",
+"price": 4000
+},
+{
+"id": 45,
+"name": "Silver@H",
+"price": 2500
+},
+{
+"id": 46,
+"name": "Silver@X",
+"price": 4500
+},
+{
+"id": 47,
+"name": "Flame @S",
+"price": 10000
+},
+{
+"id": 48,
+"name": "Ice   @S",
+"price": 15000
+},
+{
+"id": 49,
+"name": "Dragon@S",
+"price": 8000
+},
+{
+"id": 50,
+"name": "Giant @S",
+"price": 8000
+},
+{
+"id": 51,
+"name": "Sun   @S",
+"price": 20000
+},
+{
+"id": 52,
+"name": "Coral @S",
+"price": 8000
+},
+{
+"id": 53,
+"name": "Were  @S",
+"price": 6000
+},
+{
+"id": 54,
+"name": "Rune  @S",
+"price": 5000
+},
+{
+"id": 55,
+"name": "Power @F",
+"price": 12345
+},
+{
+"id": 56,
+"name": "Light @X",
+"price": 10000
+},
+{
+"id": 57,
+"name": "Heal  @F",
+"price": 25000
+},
+{
+"id": 58,
+"name": "Mage  @F",
+"price": 25000
+},
+{
+"id": 59,
+"name": "Defense",
+"price": 40000
+},
+{
+"id": 60,
+"name": "Wizard@F",
+"price": 50000
+},
+{
+"id": 61,
+"name": "Vorpal ",
+"price": 30000
+},
+{
+"id": 62,
+"name": "CatClaw",
+"price": 65000
+},
+{
+"id": 63,
+"name": "Thor  @H",
+"price": 40000
+},
+{
+"id": 64,
+"name": "Bane  @S",
+"price": 60000
+},
+{
+"id": 65,
+"name": "Katana ",
+"price": 60000
+},
+{
+"id": 66,
+"name": "Xcalber",
+"price": 60000
+},
+{
+"id": 67,
+"name": "Masmune",
+"price": 60000
+},
+{
+"id": 68,
+"name": "Cloth  ",
+"price": 10
+},
+{
+"id": 69,
+"name": "Wooden@A",
+"price": 50
+},
+{
+"id": 70,
+"name": "Chain @A",
+"price": 80
+},
+{
+"id": 71,
+"name": "Iron  @A",
+"price": 800
+},
+{
+"id": 72,
+"name": "Steel @A",
+"price": 45000
+},
+{
+"id": 73,
+"name": "Silver@A",
+"price": 7500
+},
+{
+"id": 74,
+"name": "Flame @A",
+"price": 30000
+},
+{
+"id": 75,
+"name": "Ice   @A",
+"price": 30000
+},
+{
+"id": 76,
+"name": "Opal  @A",
+"price": 60000
+},
+{
+"id": 77,
+"name": "Dragon@A",
+"price": 60000
+},
+{
+"id": 78,
+"name": "Copper@B",
+"price": 1000
+},
+{
+"id": 79,
+"name": "Silver@B",
+"price": 5000
+},
+{
+"id": 80,
+"name": "Gold  @B",
+"price": 50000
+},
+{
+"id": 81,
+"name": "Opal  @B",
+"price": 65000
+},
+{
+"id": 82,
+"name": "White @T",
+"price": 2
+},
+{
+"id": 83,
+"name": "Black @T",
+"price": 2
+},
+{
+"id": 84,
+"name": "Wooden@s",
+"price": 15
+},
+{
+"id": 85,
+"name": "Iron  @s",
+"price": 100
+},
+{
+"id": 86,
+"name": "Silver@s",
+"price": 2500
+},
+{
+"id": 87,
+"name": "Flame @s",
+"price": 10000
+},
+{
+"id": 88,
+"name": "Ice   @s",
+"price": 10000
+},
+{
+"id": 89,
+"name": "Opal  @s",
+"price": 15000
+},
+{
+"id": 90,
+"name": "Aegis @s",
+"price": 40000
+},
+{
+"id": 91,
+"name": "Buckler",
+"price": 2500
+},
+{
+"id": 92,
+"name": "ProCape",
+"price": 20000
+},
+{
+"id": 93,
+"name": "Cap    ",
+"price": 80
+},
+{
+"id": 94,
+"name": "Wooden@h",
+"price": 100
+},
+{
+"id": 95,
+"name": "Iron  @h",
+"price": 450
+},
+{
+"id": 96,
+"name": "Silver@h",
+"price": 2500
+},
+{
+"id": 97,
+"name": "Opal  @h",
+"price": 10000
+},
+{
+"id": 98,
+"name": "Heal  @h",
+"price": 20000
+},
+{
+"id": 99,
+"name": "Ribbon  ",
+"price": 2
+},
+{
+"id": 100,
+"name": "Gloves ",
+"price": 60
+},
+{
+"id": 101,
+"name": "Copper@G",
+"price": 200
+},
+{
+"id": 102,
+"name": "Iron  @G",
+"price": 750
+},
+{
+"id": 103,
+"name": "Silver@G",
+"price": 2500
+},
+{
+"id": 104,
+"name": "Zeus  @G",
+"price": 15000
+},
+{
+"id": 105,
+"name": "Power @G",
+"price": 10000
+},
+{
+"id": 106,
+"name": "Opal  @G",
+"price": 20000
+},
+{
+"id": 107,
+"name": "ProRing",
+"price": 20000
+},
+{
+"id": 108,
+"name": "10 G",
+"price": 10
+},
+{
+"id": 109,
+"name": "20 G",
+"price": 20
+},
+{
+"id": 110,
+"name": "25 G",
+"price": 25
+},
+{
+"id": 111,
+"name": "30 G",
+"price": 30
+},
+{
+"id": 112,
+"name": "55 G",
+"price": 55
+},
+{
+"id": 113,
+"name": "70 G",
+"price": 70
+},
+{
+"id": 114,
+"name": "85 G",
+"price": 85
+},
+{
+"id": 115,
+"name": "110 G",
+"price": 110
+},
+{
+"id": 116,
+"name": "135 G",
+"price": 135
+},
+{
+"id": 117,
+"name": "155 G",
+"price": 155
+},
+{
+"id": 118,
+"name": "160 G",
+"price": 160
+},
+{
+"id": 119,
+"name": "180 G",
+"price": 180
+},
+{
+"id": 120,
+"name": "240 G",
+"price": 240
+},
+{
+"id": 121,
+"name": "255 G",
+"price": 255
+},
+{
+"id": 122,
+"name": "260 G",
+"price": 260
+},
+{
+"id": 123,
+"name": "295 G",
+"price": 295
+},
+{
+"id": 124,
+"name": "300 G",
+"price": 300
+},
+{
+"id": 125,
+"name": "315 G",
+"price": 315
+},
+{
+"id": 126,
+"name": "330 G",
+"price": 330
+},
+{
+"id": 127,
+"name": "350 G",
+"price": 350
+},
+{
+"id": 128,
+"name": "385 G",
+"price": 385
+},
+{
+"id": 129,
+"name": "400 G",
+"price": 400
+},
+{
+"id": 130,
+"name": "450 G",
+"price": 450
+},
+{
+"id": 131,
+"name": "500 G",
+"price": 500
+},
+{
+"id": 132,
+"name": "530 G",
+"price": 530
+},
+{
+"id": 133,
+"name": "575 G",
+"price": 575
+},
+{
+"id": 134,
+"name": "620 G",
+"price": 620
+},
+{
+"id": 135,
+"name": "680 G",
+"price": 680
+},
+{
+"id": 136,
+"name": "750 G",
+"price": 750
+},
+{
+"id": 137,
+"name": "795 G",
+"price": 795
+},
+{
+"id": 138,
+"name": "880 G",
+"price": 880
+},
+{
+"id": 139,
+"name": "1020 G",
+"price": 1020
+},
+{
+"id": 140,
+"name": "1250 G",
+"price": 1250
+},
+{
+"id": 141,
+"name": "1455 G",
+"price": 1455
+},
+{
+"id": 142,
+"name": "1520 G",
+"price": 1520
+},
+{
+"id": 143,
+"name": "1760 G",
+"price": 1760
+},
+{
+"id": 144,
+"name": "1975 G",
+"price": 1975
+},
+{
+"id": 145,
+"name": "2000 G",
+"price": 2000
+},
+{
+"id": 146,
+"name": "2750 G",
+"price": 2750
+},
+{
+"id": 147,
+"name": "3400 G",
+"price": 3400
+},
+{
+"id": 148,
+"name": "4150 G",
+"price": 4150
+},
+{
+"id": 149,
+"name": "5000 G",
+"price": 5000
+},
+{
+"id": 150,
+"name": "5450 G",
+"price": 5450
+},
+{
+"id": 151,
+"name": "6400 G",
+"price": 6400
+},
+{
+"id": 152,
+"name": "6720 G",
+"price": 6720
+},
+{
+"id": 153,
+"name": "7340 G",
+"price": 7340
+},
+{
+"id": 154,
+"name": "7690 G",
+"price": 7690
+},
+{
+"id": 155,
+"name": "7900 G",
+"price": 7900
+},
+{
+"id": 156,
+"name": "8135 G",
+"price": 8135
+},
+{
+"id": 157,
+"name": "9000 G",
+"price": 9000
+},
+{
+"id": 158,
+"name": "9300 G",
+"price": 9300
+},
+{
+"id": 159,
+"name": "9500 G",
+"price": 9500
+},
+{
+"id": 160,
+"name": "9900 G",
+"price": 9900
+},
+{
+"id": 161,
+"name": "10000 G",
+"price": 10000
+},
+{
+"id": 162,
+"name": "12350 G",
+"price": 12350
+},
+{
+"id": 163,
+"name": "13000 G",
+"price": 13000
+},
+{
+"id": 164,
+"name": "13450 G",
+"price": 13450
+},
+{
+"id": 165,
+"name": "14050 G",
+"price": 14050
+},
+{
+"id": 166,
+"name": "14720 G",
+"price": 14720
+},
+{
+"id": 167,
+"name": "15000 G",
+"price": 15000
+},
+{
+"id": 168,
+"name": "17490 G",
+"price": 17490
+},
+{
+"id": 169,
+"name": "18010 G",
+"price": 18010
+},
+{
+"id": 170,
+"name": "19990 G",
+"price": 19990
+},
+{
+"id": 171,
+"name": "20000 G",
+"price": 20000
+},
+{
+"id": 172,
+"name": "20010 G",
+"price": 20010
+},
+{
+"id": 173,
+"name": "26000 G",
+"price": 26000
+},
+{
+"id": 174,
+"name": "45000 G",
+"price": 45000
+},
+{
+"id": 175,
+"name": "65000 G",
+"price": 65000
+},
+{
+"id": 176,
+"name": "CURE",
+"price": 100
+},
+{
+"id": 177,
+"name": "HARM",
+"price": 100
+},
+{
+"id": 178,
+"name": "FOG ",
+"price": 100
+},
+{
+"id": 179,
+"name": "RUSE",
+"price": 100
+},
+{
+"id": 180,
+"name": "FIRE",
+"price": 100
+},
+{
+"id": 181,
+"name": "SLEP",
+"price": 100
+},
+{
+"id": 182,
+"name": "LOCK",
+"price": 100
+},
+{
+"id": 183,
+"name": "LIT ",
+"price": 100
+},
+{
+"id": 184,
+"name": "LAMP",
+"price": 400
+},
+{
+"id": 185,
+"name": "MUTE",
+"price": 400
+},
+{
+"id": 186,
+"name": "ALIT",
+"price": 400
+},
+{
+"id": 187,
+"name": "INVS",
+"price": 400
+},
+{
+"id": 188,
+"name": "ICE ",
+"price": 400
+},
+{
+"id": 189,
+"name": "DARK",
+"price": 400
+},
+{
+"id": 190,
+"name": "TMPR",
+"price": 400
+},
+{
+"id": 191,
+"name": "SLOW",
+"price": 400
+},
+{
+"id": 192,
+"name": "CUR2",
+"price": 1500
+},
+{
+"id": 193,
+"name": "HRM2",
+"price": 1500
+},
+{
+"id": 194,
+"name": "AFIR",
+"price": 1500
+},
+{
+"id": 195,
+"name": "HEAL",
+"price": 1500
+},
+{
+"id": 196,
+"name": "FIR2",
+"price": 1500
+},
+{
+"id": 197,
+"name": "HOLD",
+"price": 1500
+},
+{
+"id": 198,
+"name": "LIT2",
+"price": 1500
+},
+{
+"id": 199,
+"name": "LOK2",
+"price": 1500
+},
+{
+"id": 200,
+"name": "PURE",
+"price": 4000
+},
+{
+"id": 201,
+"name": "FEAR",
+"price": 4000
+},
+{
+"id": 202,
+"name": "AICE",
+"price": 4000
+},
+{
+"id": 203,
+"name": "AMUT",
+"price": 4000
+},
+{
+"id": 204,
+"name": "SLP2",
+"price": 4000
+},
+{
+"id": 205,
+"name": "FAST",
+"price": 4000
+},
+{
+"id": 206,
+"name": "CONF",
+"price": 4000
+},
+{
+"id": 207,
+"name": "ICE2",
+"price": 4000
+},
+{
+"id": 208,
+"name": "CUR3",
+"price": 8000
+},
+{
+"id": 209,
+"name": "LIFE",
+"price": 8000
+},
+{
+"id": 210,
+"name": "HRM3",
+"price": 8000
+},
+{
+"id": 211,
+"name": "HEL2",
+"price": 8000
+},
+{
+"id": 212,
+"name": "FIR3",
+"price": 8000
+},
+{
+"id": 213,
+"name": "BANE",
+"price": 8000
+},
+{
+"id": 214,
+"name": "WARP",
+"price": 8000
+},
+{
+"id": 215,
+"name": "SLO2",
+"price": 8000
+},
+{
+"id": 216,
+"name": "SOFT",
+"price": 20000
+},
+{
+"id": 217,
+"name": "EXIT",
+"price": 20000
+},
+{
+"id": 218,
+"name": "FOG2",
+"price": 20000
+},
+{
+"id": 219,
+"name": "INV2",
+"price": 20000
+},
+{
+"id": 220,
+"name": "LIT3",
+"price": 20000
+},
+{
+"id": 221,
+"name": "RUB ",
+"price": 20000
+},
+{
+"id": 222,
+"name": "QAKE",
+"price": 20000
+},
+{
+"id": 223,
+"name": "STUN",
+"price": 20000
+},
+{
+"id": 224,
+"name": "CUR4",
+"price": 45000
+},
+{
+"id": 225,
+"name": "HRM4",
+"price": 45000
+},
+{
+"id": 226,
+"name": "ARUB",
+"price": 45000
+},
+{
+"id": 227,
+"name": "HEL3",
+"price": 45000
+},
+{
+"id": 228,
+"name": "ICE3",
+"price": 45000
+},
+{
+"id": 229,
+"name": "BRAK",
+"price": 45000
+},
+{
+"id": 230,
+"name": "SABR",
+"price": 45000
+},
+{
+"id": 231,
+"name": "BLND",
+"price": 45000
+},
+{
+"id": 232,
+"name": "LIF2",
+"price": 60000
+},
+{
+"id": 233,
+"name": "FADE",
+"price": 60000
+},
+{
+"id": 234,
+"name": "WALL",
+"price": 60000
+},
+{
+"id": 235,
+"name": "XFER",
+"price": 60000
+},
+{
+"id": 236,
+"name": "NUKE",
+"price": 60000
+},
+{
+"id": 237,
+"name": "STOP",
+"price": 60000
+},
+{
+"id": 238,
+"name": "ZAP!",
+"price": 60000
+},
+{
+"id": 239,
+"name": "XXXX",
+"price": 60000
+},
+{
+"id": 240,
+"name": "FIGHTER",
+"price": 0
+},
+{
+"id": 241,
+"name": "THIEF  ",
+"price": 0
+},
+{
+"id": 242,
+"name": "Bl.BELT",
+"price": 0
+},
+{
+"id": 243,
+"name": "RedMAGE",
+"price": 0
+},
+{
+"id": 244,
+"name": "Wh.MAGE",
+"price": 0
+},
+{
+"id": 245,
+"name": "Bl.MAGE",
+"price": 0
+},
+{
+"id": 246,
+"name": "KNIGHT ",
+"price": 0
+},
+{
+"id": 247,
+"name": "NINJA  ",
+"price": 0
+},
+{
+"id": 248,
+"name": "MASTER ",
+"price": 0
+},
+{
+"id": 249,
+"name": "RedWiz ",
+"price": 0
+},
+{
+"id": 250,
+"name": "Wh.Wiz ",
+"price": 0
+},
+{
+"id": 251,
+"name": "Bl.Wiz ",
+"price": 0
+},
+{
+"id": 252,
+"name": "HP ",
+"price": 0
+},
+{
+"id": 253,
+"name": "   ",
+"price": 0
+},
+{
+"id": 254,
+"name": "ST ",
+"price": 0
+},
+{
+"id": 255,
+"name": "PO ",
+"price": 0
+}
+],
+"weapons": [
+{
+"name": "Wooden@N",
+"price": 10,
+"hit": 0,
+"dmg": 12,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Small @K",
+"price": 5,
+"hit": 10,
+"dmg": 5,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Wooden@F",
+"price": 5,
+"hit": 0,
+"dmg": 6,
+"crit": 1,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Rapier ",
+"price": 10,
+"hit": 5,
+"dmg": 9,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Iron  @H",
+"price": 10,
+"hit": 0,
+"dmg": 9,
+"crit": 1,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Short @S",
+"price": 550,
+"hit": 10,
+"dmg": 15,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Hand  @X",
+"price": 550,
+"hit": 5,
+"dmg": 16,
+"crit": 3,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Scimtar",
+"price": 200,
+"hit": 10,
+"dmg": 10,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Iron  @N",
+"price": 200,
+"hit": 0,
+"dmg": 16,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Large @K",
+"price": 175,
+"hit": 10,
+"dmg": 7,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Iron  @F",
+"price": 200,
+"hit": 0,
+"dmg": 14,
+"crit": 1,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Sabre  ",
+"price": 450,
+"hit": 5,
+"dmg": 13,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Long  @S",
+"price": 1500,
+"hit": 10,
+"dmg": 20,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Great @X",
+"price": 2000,
+"hit": 5,
+"dmg": 22,
+"crit": 3,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Falchon",
+"price": 450,
+"hit": 10,
+"dmg": 15,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Silver@K",
+"price": 800,
+"hit": 15,
+"dmg": 10,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Silver@S",
+"price": 4000,
+"hit": 15,
+"dmg": 23,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Silver@H",
+"price": 2500,
+"hit": 5,
+"dmg": 12,
+"crit": 1,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Silver@X",
+"price": 4500,
+"hit": 10,
+"dmg": 25,
+"crit": 4,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Flame @S",
+"price": 10000,
+"hit": 20,
+"dmg": 26,
+"crit": 5,
+"spell": 0,
+"elem": 16,
+"cat": 136
+},
+{
+"name": "Ice   @S",
+"price": 15000,
+"hit": 25,
+"dmg": 29,
+"crit": 5,
+"spell": 0,
+"elem": 32,
+"cat": 0
+},
+{
+"name": "Dragon@S",
+"price": 8000,
+"hit": 15,
+"dmg": 19,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 2
+},
+{
+"name": "Giant @S",
+"price": 8000,
+"hit": 20,
+"dmg": 21,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 4
+},
+{
+"name": "Sun   @S",
+"price": 20000,
+"hit": 30,
+"dmg": 32,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 8
+},
+{
+"name": "Coral @S",
+"price": 8000,
+"hit": 15,
+"dmg": 19,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 32
+},
+{
+"name": "Were  @S",
+"price": 6000,
+"hit": 15,
+"dmg": 18,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 16
+},
+{
+"name": "Rune  @S",
+"price": 5000,
+"hit": 15,
+"dmg": 18,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 65
+},
+{
+"name": "Power @F",
+"price": 12345,
+"hit": 0,
+"dmg": 12,
+"crit": 1,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Light @X",
+"price": 10000,
+"hit": 15,
+"dmg": 28,
+"crit": 3,
+"spell": 18,
+"elem": 0,
+"cat": 8
+},
+{
+"name": "Heal  @F",
+"price": 25000,
+"hit": 0,
+"dmg": 6,
+"crit": 1,
+"spell": 20,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Mage  @F",
+"price": 25000,
+"hit": 10,
+"dmg": 12,
+"crit": 1,
+"spell": 21,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Defense",
+"price": 40000,
+"hit": 35,
+"dmg": 30,
+"crit": 5,
+"spell": 4,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Wizard@F",
+"price": 50000,
+"hit": 15,
+"dmg": 15,
+"crit": 1,
+"spell": 31,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Vorpal ",
+"price": 30000,
+"hit": 25,
+"dmg": 24,
+"crit": 30,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "CatClaw",
+"price": 65000,
+"hit": 35,
+"dmg": 22,
+"crit": 5,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Thor  @H",
+"price": 40000,
+"hit": 15,
+"dmg": 18,
+"crit": 1,
+"spell": 23,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Bane  @S",
+"price": 60000,
+"hit": 20,
+"dmg": 22,
+"crit": 10,
+"spell": 38,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Katana ",
+"price": 60000,
+"hit": 35,
+"dmg": 33,
+"crit": 30,
+"spell": 0,
+"elem": 0,
+"cat": 0
+},
+{
+"name": "Xcalber",
+"price": 60000,
+"hit": 35,
+"dmg": 45,
+"crit": 5,
+"spell": 0,
+"elem": 255,
+"cat": 255
+},
+{
+"name": "Masmune",
+"price": 60000,
+"hit": 50,
+"dmg": 56,
+"crit": 10,
+"spell": 0,
+"elem": 0,
+"cat": 0
+}
+],
+"armor": [
+{
+"name": "Cloth  ",
+"price": 10,
+"evade": 2,
+"defense": 1,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Wooden@A",
+"price": 50,
+"evade": 8,
+"defense": 4,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Chain @A",
+"price": 80,
+"evade": 15,
+"defense": 15,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Iron  @A",
+"price": 800,
+"evade": 23,
+"defense": 24,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Steel @A",
+"price": 45000,
+"evade": 33,
+"defense": 34,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Silver@A",
+"price": 7500,
+"evade": 8,
+"defense": 18,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Flame @A",
+"price": 30000,
+"evade": 10,
+"defense": 34,
+"elem": 32,
+"spell": 0
+},
+{
+"name": "Ice   @A",
+"price": 30000,
+"evade": 10,
+"defense": 34,
+"elem": 16,
+"spell": 0
+},
+{
+"name": "Opal  @A",
+"price": 60000,
+"evade": 10,
+"defense": 42,
+"elem": 64,
+"spell": 0
+},
+{
+"name": "Dragon@A",
+"price": 60000,
+"evade": 10,
+"defense": 42,
+"elem": 112,
+"spell": 0
+},
+{
+"name": "Copper@B",
+"price": 1000,
+"evade": 1,
+"defense": 4,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Silver@B",
+"price": 5000,
+"evade": 1,
+"defense": 15,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Gold  @B",
+"price": 50000,
+"evade": 1,
+"defense": 24,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Opal  @B",
+"price": 65000,
+"evade": 1,
+"defense": 34,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "White @T",
+"price": 2,
+"evade": 2,
+"defense": 24,
+"elem": 24,
+"spell": 44
+},
+{
+"name": "Black @T",
+"price": 2,
+"evade": 2,
+"defense": 24,
+"elem": 36,
+"spell": 32
+},
+{
+"name": "Wooden@s",
+"price": 15,
+"evade": 0,
+"defense": 2,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Iron  @s",
+"price": 100,
+"evade": 0,
+"defense": 4,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Silver@s",
+"price": 2500,
+"evade": 0,
+"defense": 8,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Flame @s",
+"price": 10000,
+"evade": 0,
+"defense": 12,
+"elem": 32,
+"spell": 0
+},
+{
+"name": "Ice   @s",
+"price": 10000,
+"evade": 0,
+"defense": 12,
+"elem": 16,
+"spell": 0
+},
+{
+"name": "Opal  @s",
+"price": 15000,
+"evade": 0,
+"defense": 16,
+"elem": 64,
+"spell": 0
+},
+{
+"name": "Aegis @s",
+"price": 40000,
+"evade": 0,
+"defense": 16,
+"elem": 2,
+"spell": 0
+},
+{
+"name": "Buckler",
+"price": 2500,
+"evade": 0,
+"defense": 2,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "ProCape",
+"price": 20000,
+"evade": 2,
+"defense": 8,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Cap    ",
+"price": 80,
+"evade": 1,
+"defense": 1,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Wooden@h",
+"price": 100,
+"evade": 3,
+"defense": 3,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Iron  @h",
+"price": 450,
+"evade": 5,
+"defense": 5,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Silver@h",
+"price": 2500,
+"evade": 3,
+"defense": 6,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Opal  @h",
+"price": 10000,
+"evade": 3,
+"defense": 8,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Heal  @h",
+"price": 20000,
+"evade": 3,
+"defense": 6,
+"elem": 0,
+"spell": 20
+},
+{
+"name": "Ribbon  ",
+"price": 2,
+"evade": 1,
+"defense": 1,
+"elem": 255,
+"spell": 0
+},
+{
+"name": "Gloves ",
+"price": 60,
+"evade": 1,
+"defense": 1,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Copper@G",
+"price": 200,
+"evade": 3,
+"defense": 2,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Iron  @G",
+"price": 750,
+"evade": 5,
+"defense": 4,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Silver@G",
+"price": 2500,
+"evade": 3,
+"defense": 6,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "Zeus  @G",
+"price": 15000,
+"evade": 3,
+"defense": 6,
+"elem": 0,
+"spell": 23
+},
+{
+"name": "Power @G",
+"price": 10000,
+"evade": 3,
+"defense": 6,
+"elem": 0,
+"spell": 55
+},
+{
+"name": "Opal  @G",
+"price": 20000,
+"evade": 3,
+"defense": 8,
+"elem": 0,
+"spell": 0
+},
+{
+"name": "ProRing",
+"price": 20000,
+"evade": 1,
+"defense": 8,
+"elem": 8,
+"spell": 0
+}
+]
+}

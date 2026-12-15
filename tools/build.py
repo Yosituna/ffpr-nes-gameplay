@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Generate the FF1 Pixel Remaster NES-gameplay Magicite mod.
+
+Usage:
+    python3 tools/build.py --export <MagiciteExport>/master --profile profiles/nes.json --out dist
+
+<MagiciteExport>/master is the folder Magicite writes when "Export Enabled" is on
+(it holds keys/Export.json and Assets/GameAssets/Serial/Data/Master/*.csv).
+The output is a Magicite mod folder: copy dist/<mod name> into StreamingAssets/Magicite/.
+
+Only rows that change are written (Magicite partial CSVs), each with the full header,
+so the mod layers cleanly over the game's own data and other partial mods.
+"""
+import argparse
+import collections
+import csv
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+MASTER_REL = 'Assets/GameAssets/Serial/Data/Master'
+
+# NES bit -> PR id tables (derived in the analysis: see README "Data mapping")
+NES_FAMILY_TO_SPECIES = {0x01: 8, 0x02: 7, 0x04: 6, 0x08: 5, 0x10: 4, 0x20: 3, 0x40: 2, 0x80: 1}
+#   PR species: 1 Regen, 2 Mage, 3 Aquatic, 4 Were, 5 Undead, 6 Giant, 7 Dragon, 8 Magical
+NES_ELEMENT_TO_ATTR = {0x01: 5, 0x02: 6, 0x04: 7, 0x08: 8, 0x10: 1, 0x20: 2, 0x40: 3, 0x80: 4}
+#   PR attributes: 1 Fire, 2 Ice, 3 Bolt, 4 Earth, 5 Status, 6 Poison/Stone, 7 Time, 8 Death, 9 Holy
+ATTR_HOLY = 9
+ATTR_TYPE_WEAK = 1
+ATTR_TYPE_RESIST = 2
+
+# NES weapon index (0-39) -> PR weapon id, NES armor index -> PR armor id (matched by name/stats)
+WEAPON_MAP = [43, 2, 57, 10, 53, 12, 45, 35, 44, 3, 61, 11, 17, 46, 36, 4, 20, 54, 48, 22,
+              25, 15, 18, 28, 16, 13, 14, 59, 49, 58, 60, 26, 62, 21, 6, 55, 19, 39, 31, 42]
+ARMOR_MAP = [5, 16, 17, 19, 22, 18, 21, 20, 24, 25, 27, 28, 29, 31, 7, 8, 32, 34, 35, 37,
+             36, 39, 41, 33, 44, 46, 55, 56, 58, 59, 57, 54, 62, 63, 64, 68, 65, 66, 69, 73]
+# NES spell index (0-63) -> PR ability id
+SPELL_MAP = [5, 7, 6, 8, 9, 11, 10, 12, 15, 14, 16, 13, 17, 19, 18, 20,
+             21, 23, 22, 24, 25, 27, 26, 28, 29, 31, 30, 32, 33, 35, 34, 36,
+             37, 39, 38, 40, 41, 43, 42, 44, 45, 47, 46, 48, 49, 51, 50, 52,
+             53, 55, 54, 56, 57, 59, 58, 60, 61, 63, 62, 64, 65, 67, 66, 68]
+# NES consumables -> PR item id
+ITEM_MAP = {0x16: 16, 0x17: 17, 0x18: 18, 0x19: 1, 0x1A: 10, 0x1B: 13}
+#   Tent->Sleeping Bag, Cabin->Tent, House->Cottage, Heal->Potion, Pure->Antidote, Soft->Gold Needle
+
+CLASSES = ['Fighter', 'Thief', 'BlackBelt', 'RedMage', 'WhiteMage', 'BlackMage']
+BOSS_IDS = {16, 106, 114, 61, 129, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128}
+
+
+def bits(value, table):
+    return {table[b] for b in table if value & b}
+
+
+class Table:
+    """One master CSV: vanilla rows plus the edits the profile makes."""
+
+    def __init__(self, path):
+        with open(path, encoding='utf-8-sig', newline='') as fh:
+            text = fh.read()
+        self.newline = '\r\n' if '\r\n' in text else '\n'
+        reader = csv.DictReader(io.StringIO(text))
+        self.header = reader.fieldnames
+        self.rows = collections.OrderedDict((r['id'], r) for r in reader)
+        self.vanilla = {k: dict(v) for k, v in self.rows.items()}
+
+    def set(self, rid, **values):
+        rid = str(rid)
+        row = self.rows[rid]
+        for k, v in values.items():
+            if k not in row:
+                raise KeyError(f'{k} not a column')
+            row[k] = str(v)
+
+    def add(self, values):
+        row = {h: '0' for h in self.header}
+        row.update({k: str(v) for k, v in values.items()})
+        self.rows[row['id']] = row
+
+    def next_id(self):
+        return max(int(k) for k in self.rows) + 1
+
+    def changed(self):
+        return [r for k, r in self.rows.items() if self.vanilla.get(k) != r]
+
+    def write_partial(self, path):
+        rows = self.changed()
+        if not rows:
+            return 0
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=self.header, lineterminator=self.newline)
+            w.writeheader()
+            w.writerows(rows)
+        return len(rows)
+
+
+class Groups:
+    """species_group / attribute_group: a group id names a set of members."""
+
+    def __init__(self, table, member_cols):
+        self.t = table
+        self.cols = member_cols
+        self.by_set = {}
+        members = collections.defaultdict(set)
+        for r in table.rows.values():
+            members[r['group_id']].add(tuple(int(r[c]) for c in member_cols))
+        for g, s in members.items():
+            self.by_set.setdefault(frozenset(s), g)
+        self.members = members
+
+    def get(self, member_set):
+        """Group id for this exact set of members, creating a group if none exists. Empty set -> 0."""
+        member_set = frozenset(member_set)
+        if not member_set:
+            return '0'
+        if member_set in self.by_set:
+            return self.by_set[member_set]
+        gid = str(max(int(g) for g in self.members) + 1)
+        for m in sorted(member_set):
+            row = {'id': self.t.next_id(), 'group_id': gid}
+            row.update(dict(zip(self.cols, m)))
+            if 'mes_id_name' in self.t.header:
+                row['mes_id_name'] = 'None'
+            self.t.add(row)
+        self.members[gid] = set(member_set)
+        self.by_set[member_set] = gid
+        return gid
+
+
+def load_json(rel):
+    with open(os.path.join(ROOT, rel), encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def load_partial(rel):
+    with open(os.path.join(ROOT, rel), encoding='utf-8', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+
+def apply_rows(table, rows):
+    for r in rows:
+        if r['id'] in table.rows:
+            table.set(r['id'], **{k: v for k, v in r.items() if k != 'id'})
+        else:
+            table.add(r)
+
+
+# ---------------------------------------------------------------- monsters
+
+def build_monsters(T, p, nes):
+    mon, sg, ag = T['monster'], Groups(T['species_group'], ['species_id']), \
+        Groups(T['attribute_group'], ['attribute_id', 'type_id'])
+    for rid, r in mon.rows.items():
+        i = int(rid) - 1
+        if i >= 128:
+            continue
+        n = nes[i]
+        if p['monster_types'] == 'nes':
+            r['species'] = sg.get({(s,) for s in bits(n['family'], NES_FAMILY_TO_SPECIES)})
+        if p['monster_elements'] == 'nes':
+            old = ag.members.get(r['resistance_attribute'], set())
+            weak = bits(n['weak'], NES_ELEMENT_TO_ATTR)
+            if p['undead_holy_weakness'] == 'pr' and (ATTR_HOLY, ATTR_TYPE_WEAK) in old:
+                weak.add(ATTR_HOLY)
+            resist = bits(n['resist'], NES_ELEMENT_TO_ATTR)
+            members = {(a, ATTR_TYPE_WEAK) for a in weak} | {(a, ATTR_TYPE_RESIST) for a in resist}
+            r['resistance_attribute'] = ag.get(members)
+        if p['monster_stats'] == 'nes':
+            for col, key in (('hp', 'hp'), ('exp', 'exp'), ('gill', 'gp'), ('attack', 'str'),
+                             ('defense', 'defense'), ('accuracy_rate', 'hitrate'),
+                             ('attack_count', 'hits'), ('evasion_rate', 'evade'),
+                             ('magic_evasion_rate', 'mdef'), ('critical_rate', 'crit')):
+                r[col] = str(n[key])
+        if p['item_drops'] == 'none':
+            r['drop_rate'] = '0'
+    # id 129 is PR's second Vampire row (not in the NES table): keep it in step with id 61
+    if p['monster_stats'] == 'nes' and '129' in mon.rows:
+        for col in ('hp', 'attack', 'defense'):
+            mon.rows['129'][col] = mon.rows['61'][col]
+    for rid, hp in p.get('boss_hp_override', {}).items():
+        mon.set(rid, hp=hp)
+
+
+# ---------------------------------------------------------------- equipment
+
+def build_equipment(T, p, items):
+    wep, arm = T['weapon'], T['armor']
+    sg = Groups(T['species_group'], ['species_id'])
+    for i, pid in enumerate(WEAPON_MAP):
+        n = items['weapons'][i]
+        r = wep.rows[str(pid)]
+        if p['weapon_crit'] == 'intended':
+            r['critical_rate'] = str(n['crit'])
+        if p['equipment_prices'] == 'nes':
+            r['buy'] = str(n['price'])
+            r['sell'] = str(n['price'] // 2)
+    if p['flame_sword_slays'] == 'nes':
+        n = items['weapons'][19]
+        wep.set(WEAPON_MAP[19], effective_species=sg.get({(s,) for s in bits(n['cat'], NES_FAMILY_TO_SPECIES)}))
+    for i, pid in enumerate(ARMOR_MAP):
+        n = items['armor'][i]
+        r = arm.rows[str(pid)]
+        is_robe = i in (14, 15)   # White/Black Shirt: never sold, so this only sets the sell price
+        if (is_robe and p['robe_prices'] == 'nes') or (not is_robe and p['equipment_prices'] == 'nes'):
+            r['buy'] = str(n['price'])
+            r['sell'] = str(max(1, n['price'] // 2))
+
+
+# ---------------------------------------------------------------- spells
+
+def build_spells(T, p, items):
+    ab = T['ability']
+    for i, pid in enumerate(SPELL_MAP):
+        it = items['items'][0xB0 + i]
+        r = ab.rows[str(pid)]
+        if p['spell_prices'] == 'nes':
+            r['buy'] = str(it['price'])
+            r['sell'] = str(it['price'] // 2)
+    if p['hel2_power'] == 'nes':
+        ab.set(SPELL_MAP[35], standard_value=48)
+    if p['dia_holy'] == 'nes':
+        for i in (1, 17, 34, 49):
+            ab.set(SPELL_MAP[i], attribute_id=0)
+    if p['status_elements'] == 'nes':
+        ab.set(SPELL_MAP[9], attribute_id=5)    # MUTE: Status
+        ab.set(SPELL_MAP[28], attribute_id=0)   # SLP2: none
+
+
+# ---------------------------------------------------------------- leveling
+
+def build_leveling(T, p, lev):
+    if p['exp_table'] == 'nes':
+        ex = T['exp_table']
+        cap = int(p['level_cap'])
+        for r in ex.rows.values():
+            lv = int(r['lv'])
+            if 2 <= lv <= 50:
+                r['total_exp'] = str(lev['exp_to_reach_level'][str(lv)])
+            elif lv > 50:
+                # levels past 50 have no NES data; keep PR's spacing on top of the NES level-50 total
+                base50 = int(ex.vanilla[next(k for k, v in ex.vanilla.items() if v['lv'] == '50')]['total_exp'])
+                r['total_exp'] = str(lev['exp_to_reach_level']['50'] + int(ex.vanilla[r['id']]['total_exp']) - base50)
+    gc = T['game_constant_int']
+    for rid, row in gc.rows.items():
+        if row['key_name'] == 'MAX_LV':
+            gc.set(rid, value1=p['level_cap'])
+    if p['stat_growth'] == 'nes':
+        # Old mod growth rows carry NES hit%/magic-defense growth and spell charges.
+        apply_rows(T['growth_curve'], load_partial('data/oldmod/growth_curve.csv'))
+        g = T['growth_curve']
+        for r in g.rows.values():
+            grp = int(r['group_id'])
+            if not 1 <= grp <= 12:
+                continue
+            lv = int(r['lv'])
+            if not 2 <= lv <= 50:
+                continue
+            b0 = lev['levelup'][CLASSES[(grp - 1) % 6]][lv - 2]['byte0']
+            r['hp_value1'] = str((b0 >> 5) & 1)
+            r['strength'] = str((b0 >> 4) & 1)
+            r['agility'] = str((b0 >> 3) & 1)
+            r['intelligence'] = str((b0 >> 2) & 1)
+            r['vitality'] = str((b0 >> 1) & 1)
+            r['luck'] = str(b0 & 1)
+    if p['starting_stats'] == 'nes' or p['starting_equipment'] == 'none':
+        cs = T['character_status']
+        for r in load_partial('data/oldmod/character_status.csv'):
+            row = cs.rows[r['id']]
+            for k, v in r.items():
+                is_equip = k.startswith('content_id')
+                if (is_equip and p['starting_equipment'] == 'none') or \
+                        (not is_equip and p['starting_stats'] == 'nes'):
+                    row[k] = v
+    if p['starting_gil'] == 'nes':
+        ini = T['initialize_data']
+        ini.set(5, value1=400)
+
+
+# ---------------------------------------------------------------- items, shops, encounters
+
+def build_items(T, p, items):
+    it = T['item']
+    if p['potion_healing'] == 'nes':
+        it.set(1, standard_value=30)
+        it.set(2, standard_value=100)       # Hi-Potion: Origins value
+    if p['item_prices'] == 'nes':
+        for nes_id, pid in ITEM_MAP.items():
+            price = items['items'][nes_id]['price']
+            it.set(pid, buy=price, sell=price // 2)
+        for pid, price in p.get('pr_only_item_prices', {}).items():
+            it.set(pid, buy=price, sell=price // 2)
+    if p['bottled_faerie_price'] == 'nes':
+        it.set(58, buy=50000)
+    if p['shop_stock'] == 'nes':
+        prod = T['product']
+        old = load_partial('data/oldmod/product.csv')
+        apply_rows(prod, old)
+        # Old mod's file ended at row 155: hide PR's extra rows by moving them to an unused shop group.
+        last_old = 155
+        for rid, r in prod.rows.items():
+            if int(rid) > last_old:
+                r['group_id'] = '999'
+
+
+def build_encounters(T, p):
+    if p['formation_weights'] == 'nes':
+        apply_rows(T['monster_set'], load_partial('data/oldmod/monster_set.csv'))
+    if p['peninsula_south_river'] == 'restore':
+        apply_rows(T['encount_area'], load_partial('data/oldmod/encount_area.csv'))
+
+
+# ---------------------------------------------------------------- main
+
+TABLES = ['monster', 'species_group', 'attribute_group', 'weapon', 'armor', 'ability', 'exp_table',
+          'game_constant_int', 'growth_curve', 'character_status', 'initialize_data', 'item',
+          'product', 'monster_set', 'encount_area']
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--export', required=True, help='Magicite export "master" folder')
+    ap.add_argument('--profile', required=True)
+    ap.add_argument('--out', default=os.path.join(ROOT, 'dist'))
+    a = ap.parse_args()
+
+    with open(a.profile, encoding='utf-8') as fh:
+        p = json.load(fh)
+    src = os.path.join(a.export, MASTER_REL)
+    T = {name: Table(os.path.join(src, name + '.csv')) for name in TABLES}
+
+    nes_enemies = load_json('data/nes/enemies.json')
+    nes_items = load_json('data/nes/items.json')
+    nes_lev = load_json('data/nes/leveling.json')
+
+    build_monsters(T, p, nes_enemies)
+    build_equipment(T, p, nes_items)
+    build_spells(T, p, nes_items)
+    build_leveling(T, p, nes_lev)
+    build_items(T, p, nes_items)
+    build_encounters(T, p)
+
+    mod_dir = os.path.join(a.out, p['mod_name'])
+    group_dir = os.path.join(mod_dir, 'master')
+    keys, values = [], []
+    for name in TABLES:
+        rel = f'{MASTER_REL}/{name}'
+        n = T[name].write_partial(os.path.join(group_dir, rel + '.csv'))
+        if n:
+            keys.append(name)
+            values.append(rel)
+            print(f'{name:20s} {n:4d} rows')
+    os.makedirs(os.path.join(group_dir, 'keys'), exist_ok=True)
+    with open(os.path.join(group_dir, 'keys', 'master.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'keys': keys, 'values': values}, fh, indent=2)
+    print('wrote', mod_dir)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

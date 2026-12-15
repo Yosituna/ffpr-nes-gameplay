@@ -1,0 +1,1537 @@
+{
+ "exp_to_reach_level": {
+  "2": 40,
+  "3": 196,
+  "4": 547,
+  "5": 1171,
+  "6": 2146,
+  "7": 3550,
+  "8": 5461,
+  "9": 7957,
+  "10": 11116,
+  "11": 15016,
+  "12": 19735,
+  "13": 25351,
+  "14": 31942,
+  "15": 39586,
+  "16": 48361,
+  "17": 58345,
+  "18": 69617,
+  "19": 82253,
+  "20": 96332,
+  "21": 111932,
+  "22": 129131,
+  "23": 148008,
+  "24": 168639,
+  "25": 191103,
+  "26": 215479,
+  "27": 241843,
+  "28": 270275,
+  "29": 300851,
+  "30": 333651,
+  "31": 366450,
+  "32": 399250,
+  "33": 432049,
+  "34": 464849,
+  "35": 497648,
+  "36": 530448,
+  "37": 563247,
+  "38": 596047,
+  "39": 628846,
+  "40": 661646,
+  "41": 694445,
+  "42": 727245,
+  "43": 760044,
+  "44": 792844,
+  "45": 825643,
+  "46": 858443,
+  "47": 891242,
+  "48": 924042,
+  "49": 956841,
+  "50": 989641
+ },
+ "levelup": {
+  "Fighter": [
+   {
+    "level": 2,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 3,
+    "byte0": 59,
+    "byte1": 0
+   },
+   {
+    "level": 4,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 5,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 6,
+    "byte0": 59,
+    "byte1": 0
+   },
+   {
+    "level": 7,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 8,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 9,
+    "byte0": 59,
+    "byte1": 0
+   },
+   {
+    "level": 10,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 11,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 12,
+    "byte0": 27,
+    "byte1": 0
+   },
+   {
+    "level": 13,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 14,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 15,
+    "byte0": 27,
+    "byte1": 7
+   },
+   {
+    "level": 16,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 17,
+    "byte0": 58,
+    "byte1": 7
+   },
+   {
+    "level": 18,
+    "byte0": 27,
+    "byte1": 0
+   },
+   {
+    "level": 19,
+    "byte0": 61,
+    "byte1": 7
+   },
+   {
+    "level": 20,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 21,
+    "byte0": 19,
+    "byte1": 7
+   },
+   {
+    "level": 22,
+    "byte0": 61,
+    "byte1": 0
+   },
+   {
+    "level": 23,
+    "byte0": 58,
+    "byte1": 7
+   },
+   {
+    "level": 24,
+    "byte0": 19,
+    "byte1": 0
+   },
+   {
+    "level": 25,
+    "byte0": 29,
+    "byte1": 7
+   },
+   {
+    "level": 26,
+    "byte0": 58,
+    "byte1": 0
+   },
+   {
+    "level": 27,
+    "byte0": 19,
+    "byte1": 7
+   },
+   {
+    "level": 28,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 29,
+    "byte0": 58,
+    "byte1": 7
+   },
+   {
+    "level": 30,
+    "byte0": 19,
+    "byte1": 0
+   },
+   {
+    "level": 31,
+    "byte0": 29,
+    "byte1": 7
+   },
+   {
+    "level": 32,
+    "byte0": 50,
+    "byte1": 0
+   },
+   {
+    "level": 33,
+    "byte0": 25,
+    "byte1": 7
+   },
+   {
+    "level": 34,
+    "byte0": 22,
+    "byte1": 0
+   },
+   {
+    "level": 35,
+    "byte0": 57,
+    "byte1": 7
+   },
+   {
+    "level": 36,
+    "byte0": 18,
+    "byte1": 0
+   },
+   {
+    "level": 37,
+    "byte0": 29,
+    "byte1": 7
+   },
+   {
+    "level": 38,
+    "byte0": 50,
+    "byte1": 0
+   },
+   {
+    "level": 39,
+    "byte0": 25,
+    "byte1": 7
+   },
+   {
+    "level": 40,
+    "byte0": 22,
+    "byte1": 0
+   },
+   {
+    "level": 41,
+    "byte0": 56,
+    "byte1": 7
+   },
+   {
+    "level": 42,
+    "byte0": 16,
+    "byte1": 0
+   },
+   {
+    "level": 43,
+    "byte0": 28,
+    "byte1": 7
+   },
+   {
+    "level": 44,
+    "byte0": 48,
+    "byte1": 0
+   },
+   {
+    "level": 45,
+    "byte0": 24,
+    "byte1": 7
+   },
+   {
+    "level": 46,
+    "byte0": 16,
+    "byte1": 0
+   },
+   {
+    "level": 47,
+    "byte0": 56,
+    "byte1": 7
+   },
+   {
+    "level": 48,
+    "byte0": 16,
+    "byte1": 0
+   },
+   {
+    "level": 49,
+    "byte0": 24,
+    "byte1": 7
+   },
+   {
+    "level": 50,
+    "byte0": 48,
+    "byte1": 0
+   }
+  ],
+  "Thief": [
+   {
+    "level": 2,
+    "byte0": 57,
+    "byte1": 0
+   },
+   {
+    "level": 3,
+    "byte0": 55,
+    "byte1": 0
+   },
+   {
+    "level": 4,
+    "byte0": 57,
+    "byte1": 0
+   },
+   {
+    "level": 5,
+    "byte0": 53,
+    "byte1": 0
+   },
+   {
+    "level": 6,
+    "byte0": 27,
+    "byte1": 0
+   },
+   {
+    "level": 7,
+    "byte0": 53,
+    "byte1": 0
+   },
+   {
+    "level": 8,
+    "byte0": 25,
+    "byte1": 0
+   },
+   {
+    "level": 9,
+    "byte0": 51,
+    "byte1": 0
+   },
+   {
+    "level": 10,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 11,
+    "byte0": 33,
+    "byte1": 0
+   },
+   {
+    "level": 12,
+    "byte0": 27,
+    "byte1": 0
+   },
+   {
+    "level": 13,
+    "byte0": 53,
+    "byte1": 0
+   },
+   {
+    "level": 14,
+    "byte0": 9,
+    "byte1": 0
+   },
+   {
+    "level": 15,
+    "byte0": 51,
+    "byte1": 15
+   },
+   {
+    "level": 16,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 17,
+    "byte0": 9,
+    "byte1": 15
+   },
+   {
+    "level": 18,
+    "byte0": 51,
+    "byte1": 0
+   },
+   {
+    "level": 19,
+    "byte0": 29,
+    "byte1": 15
+   },
+   {
+    "level": 20,
+    "byte0": 9,
+    "byte1": 0
+   },
+   {
+    "level": 21,
+    "byte0": 51,
+    "byte1": 15
+   },
+   {
+    "level": 22,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 23,
+    "byte0": 9,
+    "byte1": 15
+   },
+   {
+    "level": 24,
+    "byte0": 51,
+    "byte1": 0
+   },
+   {
+    "level": 25,
+    "byte0": 29,
+    "byte1": 15
+   },
+   {
+    "level": 26,
+    "byte0": 9,
+    "byte1": 0
+   },
+   {
+    "level": 27,
+    "byte0": 51,
+    "byte1": 15
+   },
+   {
+    "level": 28,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 29,
+    "byte0": 9,
+    "byte1": 15
+   },
+   {
+    "level": 30,
+    "byte0": 35,
+    "byte1": 0
+   },
+   {
+    "level": 31,
+    "byte0": 29,
+    "byte1": 15
+   },
+   {
+    "level": 32,
+    "byte0": 9,
+    "byte1": 0
+   },
+   {
+    "level": 33,
+    "byte0": 59,
+    "byte1": 15
+   },
+   {
+    "level": 34,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 35,
+    "byte0": 9,
+    "byte1": 15
+   },
+   {
+    "level": 36,
+    "byte0": 27,
+    "byte1": 0
+   },
+   {
+    "level": 37,
+    "byte0": 61,
+    "byte1": 15
+   },
+   {
+    "level": 38,
+    "byte0": 9,
+    "byte1": 0
+   },
+   {
+    "level": 39,
+    "byte0": 27,
+    "byte1": 15
+   },
+   {
+    "level": 40,
+    "byte0": 29,
+    "byte1": 0
+   },
+   {
+    "level": 41,
+    "byte0": 41,
+    "byte1": 15
+   },
+   {
+    "level": 42,
+    "byte0": 19,
+    "byte1": 0
+   },
+   {
+    "level": 43,
+    "byte0": 13,
+    "byte1": 15
+   },
+   {
+    "level": 44,
+    "byte0": 17,
+    "byte1": 0
+   },
+   {
+    "level": 45,
+    "byte0": 11,
+    "byte1": 15
+   },
+   {
+    "level": 46,
+    "byte0": 53,
+    "byte1": 0
+   },
+   {
+    "level": 47,
+    "byte0": 9,
+    "byte1": 15
+   },
+   {
+    "level": 48,
+    "byte0": 19,
+    "byte1": 0
+   },
+   {
+    "level": 49,
+    "byte0": 13,
+    "byte1": 15
+   },
+   {
+    "level": 50,
+    "byte0": 17,
+    "byte1": 0
+   }
+  ],
+  "BlackBelt": [
+   {
+    "level": 2,
+    "byte0": 43,
+    "byte1": 0
+   },
+   {
+    "level": 3,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 4,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 5,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 6,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 7,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 8,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 9,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 10,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 11,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 12,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 13,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 14,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 15,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 16,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 17,
+    "byte0": 55,
+    "byte1": 0
+   },
+   {
+    "level": 18,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 19,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 20,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 21,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 22,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 23,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 24,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 25,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 26,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 27,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 28,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 29,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 30,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 31,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 32,
+    "byte0": 43,
+    "byte1": 0
+   },
+   {
+    "level": 33,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 34,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 35,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 36,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 37,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 38,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 39,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 40,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 41,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 42,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 43,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 44,
+    "byte0": 10,
+    "byte1": 0
+   },
+   {
+    "level": 45,
+    "byte0": 23,
+    "byte1": 0
+   },
+   {
+    "level": 46,
+    "byte0": 42,
+    "byte1": 0
+   },
+   {
+    "level": 47,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 48,
+    "byte0": 11,
+    "byte1": 0
+   },
+   {
+    "level": 49,
+    "byte0": 54,
+    "byte1": 0
+   },
+   {
+    "level": 50,
+    "byte0": 10,
+    "byte1": 0
+   }
+  ],
+  "RedMage": [
+   {
+    "level": 2,
+    "byte0": 51,
+    "byte1": 3
+   },
+   {
+    "level": 3,
+    "byte0": 14,
+    "byte1": 2
+   },
+   {
+    "level": 4,
+    "byte0": 51,
+    "byte1": 1
+   },
+   {
+    "level": 5,
+    "byte0": 14,
+    "byte1": 2
+   },
+   {
+    "level": 6,
+    "byte0": 51,
+    "byte1": 4
+   },
+   {
+    "level": 7,
+    "byte0": 12,
+    "byte1": 5
+   },
+   {
+    "level": 8,
+    "byte0": 51,
+    "byte1": 2
+   },
+   {
+    "level": 9,
+    "byte0": 44,
+    "byte1": 4
+   },
+   {
+    "level": 10,
+    "byte0": 49,
+    "byte1": 9
+   },
+   {
+    "level": 11,
+    "byte0": 6,
+    "byte1": 8
+   },
+   {
+    "level": 12,
+    "byte0": 57,
+    "byte1": 4
+   },
+   {
+    "level": 13,
+    "byte0": 7,
+    "byte1": 10
+   },
+   {
+    "level": 14,
+    "byte0": 48,
+    "byte1": 1
+   },
+   {
+    "level": 15,
+    "byte0": 15,
+    "byte1": 16
+   },
+   {
+    "level": 16,
+    "byte0": 49,
+    "byte1": 28
+   },
+   {
+    "level": 17,
+    "byte0": 38,
+    "byte1": 2
+   },
+   {
+    "level": 18,
+    "byte0": 24,
+    "byte1": 16
+   },
+   {
+    "level": 19,
+    "byte0": 7,
+    "byte1": 8
+   },
+   {
+    "level": 20,
+    "byte0": 17,
+    "byte1": 36
+   },
+   {
+    "level": 21,
+    "byte0": 14,
+    "byte1": 49
+   },
+   {
+    "level": 22,
+    "byte0": 16,
+    "byte1": 1
+   },
+   {
+    "level": 23,
+    "byte0": 7,
+    "byte1": 32
+   },
+   {
+    "level": 24,
+    "byte0": 25,
+    "byte1": 10
+   },
+   {
+    "level": 25,
+    "byte0": 4,
+    "byte1": 16
+   },
+   {
+    "level": 26,
+    "byte0": 18,
+    "byte1": 96
+   },
+   {
+    "level": 27,
+    "byte0": 45,
+    "byte1": 68
+   },
+   {
+    "level": 28,
+    "byte0": 17,
+    "byte1": 2
+   },
+   {
+    "level": 29,
+    "byte0": 6,
+    "byte1": 96
+   },
+   {
+    "level": 30,
+    "byte0": 24,
+    "byte1": 24
+   },
+   {
+    "level": 31,
+    "byte0": 5,
+    "byte1": 128
+   },
+   {
+    "level": 32,
+    "byte0": 19,
+    "byte1": 196
+   },
+   {
+    "level": 33,
+    "byte0": 12,
+    "byte1": 32
+   },
+   {
+    "level": 34,
+    "byte0": 16,
+    "byte1": 128
+   },
+   {
+    "level": 35,
+    "byte0": 7,
+    "byte1": 81
+   },
+   {
+    "level": 36,
+    "byte0": 25,
+    "byte1": 128
+   },
+   {
+    "level": 37,
+    "byte0": 36,
+    "byte1": 8
+   },
+   {
+    "level": 38,
+    "byte0": 18,
+    "byte1": 64
+   },
+   {
+    "level": 39,
+    "byte0": 13,
+    "byte1": 128
+   },
+   {
+    "level": 40,
+    "byte0": 17,
+    "byte1": 32
+   },
+   {
+    "level": 41,
+    "byte0": 6,
+    "byte1": 2
+   },
+   {
+    "level": 42,
+    "byte0": 24,
+    "byte1": 16
+   },
+   {
+    "level": 43,
+    "byte0": 5,
+    "byte1": 128
+   },
+   {
+    "level": 44,
+    "byte0": 19,
+    "byte1": 64
+   },
+   {
+    "level": 45,
+    "byte0": 12,
+    "byte1": 4
+   },
+   {
+    "level": 46,
+    "byte0": 16,
+    "byte1": 32
+   },
+   {
+    "level": 47,
+    "byte0": 39,
+    "byte1": 128
+   },
+   {
+    "level": 48,
+    "byte0": 25,
+    "byte1": 8
+   },
+   {
+    "level": 49,
+    "byte0": 4,
+    "byte1": 64
+   },
+   {
+    "level": 50,
+    "byte0": 18,
+    "byte1": 16
+   }
+  ],
+  "WhiteMage": [
+   {
+    "level": 2,
+    "byte0": 61,
+    "byte1": 3
+   },
+   {
+    "level": 3,
+    "byte0": 30,
+    "byte1": 2
+   },
+   {
+    "level": 4,
+    "byte0": 53,
+    "byte1": 1
+   },
+   {
+    "level": 5,
+    "byte0": 14,
+    "byte1": 6
+   },
+   {
+    "level": 6,
+    "byte0": 37,
+    "byte1": 4
+   },
+   {
+    "level": 7,
+    "byte0": 22,
+    "byte1": 1
+   },
+   {
+    "level": 8,
+    "byte0": 45,
+    "byte1": 12
+   },
+   {
+    "level": 9,
+    "byte0": 6,
+    "byte1": 10
+   },
+   {
+    "level": 10,
+    "byte0": 53,
+    "byte1": 1
+   },
+   {
+    "level": 11,
+    "byte0": 14,
+    "byte1": 12
+   },
+   {
+    "level": 12,
+    "byte0": 37,
+    "byte1": 16
+   },
+   {
+    "level": 13,
+    "byte0": 22,
+    "byte1": 18
+   },
+   {
+    "level": 14,
+    "byte0": 45,
+    "byte1": 9
+   },
+   {
+    "level": 15,
+    "byte0": 6,
+    "byte1": 20
+   },
+   {
+    "level": 16,
+    "byte0": 21,
+    "byte1": 32
+   },
+   {
+    "level": 17,
+    "byte0": 46,
+    "byte1": 34
+   },
+   {
+    "level": 18,
+    "byte0": 5,
+    "byte1": 24
+   },
+   {
+    "level": 19,
+    "byte0": 22,
+    "byte1": 33
+   },
+   {
+    "level": 20,
+    "byte0": 45,
+    "byte1": 68
+   },
+   {
+    "level": 21,
+    "byte0": 6,
+    "byte1": 64
+   },
+   {
+    "level": 22,
+    "byte0": 20,
+    "byte1": 48
+   },
+   {
+    "level": 23,
+    "byte0": 13,
+    "byte1": 72
+   },
+   {
+    "level": 24,
+    "byte0": 38,
+    "byte1": 3
+   },
+   {
+    "level": 25,
+    "byte0": 20,
+    "byte1": 160
+   },
+   {
+    "level": 26,
+    "byte0": 13,
+    "byte1": 192
+   },
+   {
+    "level": 27,
+    "byte0": 6,
+    "byte1": 20
+   },
+   {
+    "level": 28,
+    "byte0": 52,
+    "byte1": 130
+   },
+   {
+    "level": 29,
+    "byte0": 13,
+    "byte1": 72
+   },
+   {
+    "level": 30,
+    "byte0": 6,
+    "byte1": 160
+   },
+   {
+    "level": 31,
+    "byte0": 16,
+    "byte1": 4
+   },
+   {
+    "level": 32,
+    "byte0": 41,
+    "byte1": 16
+   },
+   {
+    "level": 33,
+    "byte0": 2,
+    "byte1": 128
+   },
+   {
+    "level": 34,
+    "byte0": 16,
+    "byte1": 64
+   },
+   {
+    "level": 35,
+    "byte0": 9,
+    "byte1": 8
+   },
+   {
+    "level": 36,
+    "byte0": 2,
+    "byte1": 32
+   },
+   {
+    "level": 37,
+    "byte0": 48,
+    "byte1": 128
+   },
+   {
+    "level": 38,
+    "byte0": 9,
+    "byte1": 2
+   },
+   {
+    "level": 39,
+    "byte0": 2,
+    "byte1": 64
+   },
+   {
+    "level": 40,
+    "byte0": 16,
+    "byte1": 16
+   },
+   {
+    "level": 41,
+    "byte0": 9,
+    "byte1": 128
+   },
+   {
+    "level": 42,
+    "byte0": 34,
+    "byte1": 32
+   },
+   {
+    "level": 43,
+    "byte0": 16,
+    "byte1": 4
+   },
+   {
+    "level": 44,
+    "byte0": 9,
+    "byte1": 64
+   },
+   {
+    "level": 45,
+    "byte0": 2,
+    "byte1": 128
+   },
+   {
+    "level": 46,
+    "byte0": 16,
+    "byte1": 8
+   },
+   {
+    "level": 47,
+    "byte0": 41,
+    "byte1": 16
+   },
+   {
+    "level": 48,
+    "byte0": 2,
+    "byte1": 32
+   },
+   {
+    "level": 49,
+    "byte0": 16,
+    "byte1": 64
+   },
+   {
+    "level": 50,
+    "byte0": 9,
+    "byte1": 128
+   }
+  ],
+  "BlackMage": [
+   {
+    "level": 2,
+    "byte0": 36,
+    "byte1": 3
+   },
+   {
+    "level": 3,
+    "byte0": 14,
+    "byte1": 2
+   },
+   {
+    "level": 4,
+    "byte0": 53,
+    "byte1": 1
+   },
+   {
+    "level": 5,
+    "byte0": 6,
+    "byte1": 6
+   },
+   {
+    "level": 6,
+    "byte0": 45,
+    "byte1": 4
+   },
+   {
+    "level": 7,
+    "byte0": 22,
+    "byte1": 1
+   },
+   {
+    "level": 8,
+    "byte0": 37,
+    "byte1": 12
+   },
+   {
+    "level": 9,
+    "byte0": 14,
+    "byte1": 10
+   },
+   {
+    "level": 10,
+    "byte0": 21,
+    "byte1": 1
+   },
+   {
+    "level": 11,
+    "byte0": 36,
+    "byte1": 12
+   },
+   {
+    "level": 12,
+    "byte0": 14,
+    "byte1": 16
+   },
+   {
+    "level": 13,
+    "byte0": 20,
+    "byte1": 18
+   },
+   {
+    "level": 14,
+    "byte0": 37,
+    "byte1": 9
+   },
+   {
+    "level": 15,
+    "byte0": 12,
+    "byte1": 20
+   },
+   {
+    "level": 16,
+    "byte0": 22,
+    "byte1": 32
+   },
+   {
+    "level": 17,
+    "byte0": 4,
+    "byte1": 34
+   },
+   {
+    "level": 18,
+    "byte0": 45,
+    "byte1": 24
+   },
+   {
+    "level": 19,
+    "byte0": 20,
+    "byte1": 33
+   },
+   {
+    "level": 20,
+    "byte0": 6,
+    "byte1": 68
+   },
+   {
+    "level": 21,
+    "byte0": 12,
+    "byte1": 64
+   },
+   {
+    "level": 22,
+    "byte0": 53,
+    "byte1": 48
+   },
+   {
+    "level": 23,
+    "byte0": 4,
+    "byte1": 72
+   },
+   {
+    "level": 24,
+    "byte0": 14,
+    "byte1": 3
+   },
+   {
+    "level": 25,
+    "byte0": 20,
+    "byte1": 160
+   },
+   {
+    "level": 26,
+    "byte0": 37,
+    "byte1": 192
+   },
+   {
+    "level": 27,
+    "byte0": 12,
+    "byte1": 20
+   },
+   {
+    "level": 28,
+    "byte0": 22,
+    "byte1": 130
+   },
+   {
+    "level": 29,
+    "byte0": 4,
+    "byte1": 72
+   },
+   {
+    "level": 30,
+    "byte0": 45,
+    "byte1": 160
+   },
+   {
+    "level": 31,
+    "byte0": 20,
+    "byte1": 4
+   },
+   {
+    "level": 32,
+    "byte0": 6,
+    "byte1": 16
+   },
+   {
+    "level": 33,
+    "byte0": 12,
+    "byte1": 128
+   },
+   {
+    "level": 34,
+    "byte0": 21,
+    "byte1": 64
+   },
+   {
+    "level": 35,
+    "byte0": 36,
+    "byte1": 8
+   },
+   {
+    "level": 36,
+    "byte0": 14,
+    "byte1": 32
+   },
+   {
+    "level": 37,
+    "byte0": 20,
+    "byte1": 128
+   },
+   {
+    "level": 38,
+    "byte0": 5,
+    "byte1": 2
+   },
+   {
+    "level": 39,
+    "byte0": 12,
+    "byte1": 64
+   },
+   {
+    "level": 40,
+    "byte0": 22,
+    "byte1": 16
+   },
+   {
+    "level": 41,
+    "byte0": 36,
+    "byte1": 128
+   },
+   {
+    "level": 42,
+    "byte0": 5,
+    "byte1": 32
+   },
+   {
+    "level": 43,
+    "byte0": 4,
+    "byte1": 4
+   },
+   {
+    "level": 44,
+    "byte0": 6,
+    "byte1": 64
+   },
+   {
+    "level": 45,
+    "byte0": 4,
+    "byte1": 128
+   },
+   {
+    "level": 46,
+    "byte0": 5,
+    "byte1": 8
+   },
+   {
+    "level": 47,
+    "byte0": 4,
+    "byte1": 16
+   },
+   {
+    "level": 48,
+    "byte0": 6,
+    "byte1": 32
+   },
+   {
+    "level": 49,
+    "byte0": 4,
+    "byte1": 64
+   },
+   {
+    "level": 50,
+    "byte0": 5,
+    "byte1": 128
+   }
+  ]
+ }
+}

@@ -1,2 +1,60 @@
 # ffpr-nes-gameplay
 Mod to restore NES/PSX Normal Mode gameplay to the Final Fantasy Pixel Remaster
+
+A Magicite data mod for FINAL FANTASY (Pixel Remaster, Steam). It is generated from your own
+Magicite export by `tools/build.py`, so after a game patch you re-export and rebuild instead of
+re-editing CSVs by hand.
+
+## Variants (profiles)
+
+| Profile | What it is |
+|---|---|
+| `profiles/nes.json` | NES values with the bugs fixed: NES monster types, elements, stats and boss HP; NES EXP curve, level cap 50, growth, starting stats and gil; NES prices and shop stock; NES encounter weights |
+| `profiles/ps1-normal.json` | Same, but with Origins Normal Mode boss HP (Warmech, fiends and Chaos doubled) |
+| PS1 Easy | Not written yet: needs a source for Origins Easy Mode EXP, prices and spell charges |
+
+Every option in a profile is one of the numbered choices in the design pick-list. Choices that kept
+the PR behavior are listed in the profile too, so a profile reads as a complete record.
+
+## Build
+
+1. In `BepInEx/config/silvris.magicite.cfg` set Export Enabled to true and start the game once.
+2. Run:
+
+   ```
+   python3 tools/build.py --export "<MagiciteExport>/master" --profile profiles/nes.json --out dist
+   ```
+
+3. Copy `dist/FF1 NES Gameplay` into `FINAL FANTASY_Data/StreamingAssets/Magicite/`.
+
+Only rows that change are written, as Magicite partial CSVs with the full header row.
+
+## Data sources
+
+- `data/nes/` holds values extracted from the NES ROM data tables in the
+  [FF1 disassembly](https://github.com/Entroper/FF1Disassembly): enemies, weapons, armor, spells,
+  item prices, the EXP table and per-class level-up data.
+- `data/oldmod/` holds rows from the "NES (Easy)" mode of
+  [Origins Normal Mode Rebalancing](https://www.nexusmods.com/finalfantasypixelremaster/mods/20)
+  v.27 by randyrobbinsmusic (with work from hpgross, Jikkie and others) that differ from the current
+  PR data: shop stock, encounter weights, Peninsula of Power and South River encounter areas,
+  starting stats and equipment, and hit%/magic defense growth. Ask the author before releasing
+  anything built from these rows publicly.
+
+## Data mapping
+
+- NES enemy family bits to PR `species`: 01 Magical→8, 02 Dragon→7, 04 Giant→6, 08 Undead→5,
+  10 Were→4, 20 Aquatic→3, 40 Mage→2, 80 Regenerative→1.
+- NES element bits to PR attributes: 01 Status→5, 02 Poison/Stone→6, 04 Time→7, 08 Death→8,
+  10 Fire→1, 20 Ice→2, 40 Bolt→3, 80 Earth→4. PR attribute 9 is Holy. In `attribute_group`,
+  type 1 is a weakness and type 2 a resistance.
+- New species and attribute groups are added after the game's highest group id when no existing group
+  has the exact set needed.
+
+## Not done yet
+
+- Excalibur's NES all-element attack (choice 21): PR's weapon attribute groups are unused, so this
+  needs testing first.
+- Buff spell amounts, encounter step frequency, treasure chests and monster AI scripts.
+- Shop rows the NES stock doesn't use are moved to an unused shop group (999). Check in game that this
+  hides them cleanly.
