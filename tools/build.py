@@ -295,15 +295,21 @@ def build_easy_leveling(T, p, easy):
             if lv in easy['exp_to_reach_level'] and lv != '1':
                 ex.set(rid, total_exp=easy['exp_to_reach_level'][lv])
     if p.get('spell_charges') == 'ps1_easy':
-        # Charges are written as the FAQ's totals at each level, the same way Joseph's
-        # "Easy Mode Spell Levels" Magicite mod writes them for the mage classes.
+        # Mage and wizard rows hold the FAQ's totals at each level, the same way Joseph's
+        # "Easy Mode Spell Levels" mod writes them (and the way vanilla mage rows look).
+        # Vanilla Knight/Ninja rows instead hold per-level gains (1,0,1,0...), and totals
+        # there did not work in Joseph's tests, so they get the level-to-level difference.
         g = T['growth_curve']
         for rid, r in g.rows.items():
             name = EASY_CHARGE_GROUPS.get(int(r['group_id']))
             lv = int(r['lv'])
             if name is None or not 2 <= lv <= 99:
                 continue
-            g.set(rid, **{f'magical_times{i + 1}': v for i, v in enumerate(easy['charges'][name][str(lv)])})
+            table = easy['charges'][name]
+            vals = table[str(lv)]
+            if name in ('knight', 'ninja'):
+                vals = [a - b for a, b in zip(vals, table[str(lv - 1)])]
+            g.set(rid, **{f'magical_times{i + 1}': v for i, v in enumerate(vals)})
         gc = T['game_constant_int']
         for rid, row in gc.rows.items():
             if row['key_name'] == 'MAX_MAGICAL_TIMES':
