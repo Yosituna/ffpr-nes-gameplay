@@ -297,6 +297,9 @@ def build_easy_leveling(T, p, easy):
     if p.get('spell_charges') == 'ps1_easy':
         # Charges are written as the FAQ's totals at each level, the same way Joseph's
         # "Easy Mode Spell Levels" Magicite mod writes them for the mage classes.
+        # Knight/Ninja use the same format. Per-level gains there would give fewer charges
+        # than totals under any reading, and Joseph saw too few with totals; the likely cause
+        # is that charges only refresh at the next level-up after class change.
         g = T['growth_curve']
         for rid, r in g.rows.items():
             name = EASY_CHARGE_GROUPS.get(int(r['group_id']))
