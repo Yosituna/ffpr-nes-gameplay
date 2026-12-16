@@ -265,6 +265,8 @@ def build_leveling(T, p, lev):
             r['intelligence'] = str((b0 >> 2) & 1)
             r['vitality'] = str((b0 >> 1) & 1)
             r['luck'] = str(b0 & 1)
+    if p.get('exp_table') == 'ps1_easy' or p.get('spell_charges') == 'ps1_easy':
+        build_easy_leveling(T, p, load_json('data/ps1easy/leveling.json'))
     if p['starting_stats'] == 'nes' or p['starting_equipment'] == 'none':
         cs = T['character_status']
         for r in load_partial('data/oldmod/character_status.csv'):
@@ -277,6 +279,35 @@ def build_leveling(T, p, lev):
     if p['starting_gil'] == 'nes':
         ini = T['initialize_data']
         ini.set(5, value1=400)
+
+
+# growth_curve groups 1-12 = Warrior, Thief, Monk, Red/White/Black Mage, then the promoted classes.
+EASY_CHARGE_GROUPS = {4: 'red', 5: 'white', 6: 'black', 10: 'red', 11: 'white', 12: 'black',
+                      7: 'knight', 8: 'ninja'}
+
+
+def build_easy_leveling(T, p, easy):
+    """Origins Easy Mode EXP curve and spell charges (Red Scarlet's tables)."""
+    if p.get('exp_table') == 'ps1_easy':
+        ex = T['exp_table']
+        for rid, r in ex.rows.items():
+            lv = r['lv']
+            if lv in easy['exp_to_reach_level'] and lv != '1':
+                ex.set(rid, total_exp=easy['exp_to_reach_level'][lv])
+    if p.get('spell_charges') == 'ps1_easy':
+        # Charges are written as the FAQ's totals at each level, the same way Joseph's
+        # "Easy Mode Spell Levels" Magicite mod writes them for the mage classes.
+        g = T['growth_curve']
+        for rid, r in g.rows.items():
+            name = EASY_CHARGE_GROUPS.get(int(r['group_id']))
+            lv = int(r['lv'])
+            if name is None or not 2 <= lv <= 99:
+                continue
+            g.set(rid, **{f'magical_times{i + 1}': v for i, v in enumerate(easy['charges'][name][str(lv)])})
+        gc = T['game_constant_int']
+        for rid, row in gc.rows.items():
+            if row['key_name'] == 'MAX_MAGICAL_TIMES':
+                gc.set(rid, value1=99)
 
 
 # ---------------------------------------------------------------- items, shops, encounters

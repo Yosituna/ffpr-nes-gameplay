@@ -11,7 +11,7 @@ re-editing CSVs by hand.
 |---|---|
 | `profiles/nes.json` | NES values with the bugs fixed: NES monster types, elements, stats and boss HP; NES EXP curve, level cap 50, growth, starting stats and gil; NES prices and shop stock; NES encounter weights |
 | `profiles/ps1-normal.json` | Same, but with Origins Normal Mode boss HP (Warmech, fiends and Chaos doubled) |
-| PS1 Easy | Not written yet: needs a source for Origins Easy Mode EXP, prices and spell charges |
+| `profiles/ps1-easy.json` | PS1 Normal plus Origins Easy Mode leveling: Easy EXP curve, Easy spell charges (cap 99, Knight and Ninja included) and level cap 99. Easy Mode prices are not changed yet |
 
 Every option in a profile is one of the numbered choices in the design pick-list. Choices that kept
 the PR behavior are listed in the profile too, so a profile reads as a complete record.
@@ -42,6 +42,10 @@ Only rows that change are written, as Magicite partial CSVs with the full header
   PR data, plus its NES shop stock per shop group (`shop_stock.json`): encounter weights, Peninsula of Power and South River encounter areas,
   starting stats and equipment, and hit%/magic defense growth. Ask the author before releasing
   anything built from these rows publicly.
+- `data/ps1easy/leveling.json` holds the Origins Easy Mode EXP and spell-charge tables from Red
+  Scarlet's "Experience/Magic Levels Easy Mode-FF1" FAQ (GameFAQs, 2003). One FAQ typo is fixed:
+  Red Mage Lv66 level-5 charges are 36, not 26. The FAQ asks for credit and permission before reuse,
+  so ask before a public release. The mage-class charges match Joseph's "Easy Mode Spell Levels" mod.
 
 ## Data mapping
 
