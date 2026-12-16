@@ -58,8 +58,6 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 - Excalibur's NES all-element attack (choice 21): PR's weapon attribute groups are unused, so this
   needs testing first.
 - Buff spell amounts, encounter step frequency, treasure chests and monster AI scripts.
-- Shops are rebuilt per shop group by content id; rows a shop no longer uses move to unused group 999.
-  Check in game that this hides them cleanly.
 - Monk/Master unarmed formulas: PR's hardcoded formula uses Vitality, so with NES starting stats
   (VIT 20) an early Monk's fists beat Nunchaku. `plugin/NesMonkUnarmed` (BepInEx) restores
   Attack = Level x 2 unarmed and Defense = Level unarmored. Tested in game: working.
