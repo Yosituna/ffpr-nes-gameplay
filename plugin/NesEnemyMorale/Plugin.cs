@@ -137,13 +137,17 @@ namespace NesEnemyMorale
                     int id = monster.Id;
                     if (id <= 0 || id >= Plugin.Morale.Length) return;
 
-                    fearLoss.TryGetValue(ParamKey(unit), out int lost);
+                    // Vanilla FEAR (function 27, value 40) already raises the target's TemporaryFear;
+                    // that is the morale loss. Our own tally is a fallback in case it stays at 0.
+                    fearLoss.TryGetValue(ParamKey(unit), out int tally);
+                    int temp = unit.BattleUnitDataInfo?.Parameter?.TemporaryFear ?? 0;
+                    int lost = Math.Max(temp, tally);
                     int morale = Math.Max(0, Plugin.Morale[id] - lost);
                     int lv = LeaderLevel();
                     int roll = rng.Next(0, 51);
                     bool runs = morale - 2 * lv + roll < 80;
                     if (Plugin.LogRolls.Value)
-                        Plugin.Logger.LogInfo($"Morale check monster {id}: {morale} - 2*{lv} + {roll} {(runs ? "< 80, runs" : ">= 80, stays")}");
+                        Plugin.Logger.LogInfo($"Morale check monster {id}: {morale} (FEAR: game {temp}, plugin {tally}) - 2*{lv} + {roll} {(runs ? "< 80, runs" : ">= 80, stays")}");
                     if (!runs) return;
 
                     abilityId = flee;
