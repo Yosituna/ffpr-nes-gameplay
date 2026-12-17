@@ -42,6 +42,7 @@ Only rows that change are written, as Magicite partial CSVs with the full header
   PR data, plus its NES shop stock per shop group (`shop_stock.json`): encounter weights, Peninsula of Power and South River encounter areas,
   starting stats and equipment, and hit%/magic defense growth. Ask the author before releasing
   anything built from these rows publicly.
+- Monster AI scripts, if used, come from MussMuss's FF1 AI rewrite (via the old mod). Joseph will ask MussMuss before a public release.
 - `data/ps1easy/leveling.json` holds the Origins Easy Mode EXP and spell-charge tables from Red
   Scarlet's "Experience/Magic Levels Easy Mode-FF1" FAQ (GameFAQs, 2003). One FAQ typo is fixed:
   Red Mage Lv66 level-5 charges are 36, not 26. The FAQ asks for credit and permission before reuse,
