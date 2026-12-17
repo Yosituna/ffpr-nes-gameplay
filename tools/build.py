@@ -234,6 +234,9 @@ def build_spells(T, p, items):
         for rid, r in pg.rows.items():
             if r['group_id'] == '1' and r['parameter_id'] == '16':
                 pg.set(rid, value=0)
+    if p.get('enemy_flee') == 'always':
+        # Ability 95 is the enemy flee action. Vanilla accuracy 10 lets it "miss"; NES runs never fail.
+        ab.set(95, accuracy_rate=100)
     if p.get('arub_elements') == 'nes':
         # ARUB (condition 26): NES resists Earth, Death and Status only (not Poison/Stone, Time).
         groups = Groups(T['attribute_group'], ['attribute_id', 'type_id'])

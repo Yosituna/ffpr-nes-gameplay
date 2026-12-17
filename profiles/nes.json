@@ -42,5 +42,6 @@
   "peninsula_south_river": "restore",
   "encounter_rate": "nes",
   "treasure_chests": "nes",
-  "monster_ai": "nes"
+  "monster_ai": "nes",
+  "enemy_flee": "always"
 }

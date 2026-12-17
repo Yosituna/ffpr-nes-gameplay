@@ -43,6 +43,7 @@
   "encounter_rate": "nes",
   "treasure_chests": "nes",
   "monster_ai": "psx",
+  "enemy_flee": "always",
   "boss_hp_override": {
     "119": 2000,
     "120": 800,
