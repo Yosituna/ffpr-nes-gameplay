@@ -14,6 +14,8 @@
   "hel2_power": "fixed",
   "dia_holy": "pr",
   "status_elements": "nes",
+  "sabr_hit": "nes",
+  "arub_elements": "nes",
   "exp_table": "nes",
   "level_cap": 50,
   "stat_growth": "nes",
@@ -38,6 +40,9 @@
   "shop_stock": "nes",
   "formation_weights": "nes",
   "peninsula_south_river": "restore",
+  "encounter_rate": "nes",
+  "treasure_chests": "nes",
+  "monster_ai": "psx",
   "boss_hp_override": {
     "119": 2000,
     "120": 800,

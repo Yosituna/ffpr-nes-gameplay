@@ -1,0 +1,170 @@
+{
+ "map_20011_1|1": {
+  "content_id": 163,
+  "content_num": 1
+ },
+ "map_20011_1|2": {
+  "content_id": 122,
+  "content_num": 1
+ },
+ "map_20051_1|38": {
+  "content_id": 65,
+  "content_num": 1
+ },
+ "map_20051_1|39": {
+  "content_id": 184,
+  "content_num": 1
+ },
+ "map_20071_1|15": {
+  "content_id": 1,
+  "content_num": 400
+ },
+ "map_20071_1|16": {
+  "content_id": 1,
+  "content_num": 330
+ },
+ "map_20121_1|219": {
+  "content_id": 1,
+  "content_num": 575
+ },
+ "map_20121_1|221": {
+  "content_id": 1,
+  "content_num": 10
+ },
+ "map_20121_1|223": {
+  "content_id": 1,
+  "content_num": 500
+ },
+ "map_20121_1|224": {
+  "content_id": 1,
+  "content_num": 160
+ },
+ "map_30021_2|21": {
+  "content_id": 1,
+  "content_num": 680
+ },
+ "map_30021_2|24": {
+  "content_id": 1,
+  "content_num": 620
+ },
+ "map_30021_3|25": {
+  "content_id": 148,
+  "content_num": 1
+ },
+ "map_30021_3|26": {
+  "content_id": 1,
+  "content_num": 295
+ },
+ "map_30021_3|29": {
+  "content_id": 1,
+  "content_num": 385
+ },
+ "map_30021_3|31": {
+  "content_id": 65,
+  "content_num": 1
+ },
+ "map_30031_3|55": {
+  "content_id": 2,
+  "content_num": 1
+ },
+ "map_30051_2|70": {
+  "content_id": 1,
+  "content_num": 795
+ },
+ "map_30051_2|71": {
+  "content_id": 1,
+  "content_num": 750
+ },
+ "map_30051_2|74": {
+  "content_id": 2,
+  "content_num": 1
+ },
+ "map_30051_2|83": {
+  "content_id": 2,
+  "content_num": 1
+ },
+ "map_30051_5|91": {
+  "content_id": 1,
+  "content_num": 880
+ },
+ "map_30051_5|92": {
+  "content_id": 1,
+  "content_num": 10
+ },
+ "map_30051_5|93": {
+  "content_id": 1,
+  "content_num": 155
+ },
+ "map_30051_6|237": {
+  "content_id": 14,
+  "content_num": 1
+ },
+ "map_30051_6|238": {
+  "content_id": 14,
+  "content_num": 1
+ },
+ "map_30051_6|239": {
+  "content_id": 14,
+  "content_num": 1
+ },
+ "map_30061_1|99": {
+  "content_id": 2,
+  "content_num": 1
+ },
+ "map_30061_5|110": {
+  "content_id": 1,
+  "content_num": 180
+ },
+ "map_30071_2|240": {
+  "content_id": 194,
+  "content_num": 1
+ },
+ "map_30071_3|217": {
+  "content_id": 2,
+  "content_num": 1
+ },
+ "map_30081_2|123": {
+  "content_id": 1,
+  "content_num": 385
+ },
+ "map_30081_5|132": {
+  "content_id": 1,
+  "content_num": 450
+ },
+ "map_30081_5|133": {
+  "content_id": 1,
+  "content_num": 110
+ },
+ "map_30081_6|135": {
+  "content_id": 1,
+  "content_num": 20
+ },
+ "map_30081_8|148": {
+  "content_id": 1,
+  "content_num": 10
+ },
+ "map_30101_1|158": {
+  "content_id": 1,
+  "content_num": 800
+ },
+ "map_30111_1|176": {
+  "content_id": 1,
+  "content_num": 180
+ },
+ "map_30111_2|179": {
+  "content_id": 1,
+  "content_num": 880
+ },
+ "map_30121_3|202": {
+  "content_id": 1,
+  "content_num": 45000
+ },
+ "map_30121_3|203": {
+  "content_id": 1,
+  "content_num": 65000
+ },
+ "map_30121_5|207": {
+  "content_id": 1,
+  "content_num": 26000
+ }
+}

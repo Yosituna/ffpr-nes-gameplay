@@ -1,37 +1,46 @@
 {
   "mod_name": "FF1 NES Gameplay",
   "_comment": "Joseph's picks from the pick-list doc. Numbers in comments are the pick-list choice numbers.",
-
   "monster_types": "nes",
   "monster_elements": "nes",
   "undead_holy_weakness": "pr",
   "monster_stats": "nes",
   "item_drops": "none",
-
   "weapon_crit": "intended",
   "equipment_prices": "nes",
   "robe_prices": "nes",
   "flame_sword_slays": "nes",
-
   "spell_prices": "nes",
   "hel2_power": "fixed",
   "dia_holy": "pr",
   "status_elements": "nes",
-
+  "sabr_hit": "nes",
+  "arub_elements": "nes",
   "exp_table": "nes",
   "level_cap": 50,
   "stat_growth": "nes",
   "starting_stats": "nes",
   "starting_equipment": "none",
   "starting_gil": "nes",
-
   "potion_healing": "nes",
   "item_prices": "nes",
-  "pr_only_item_prices": {"2": 250, "4": 1000, "9": 1500, "11": 75, "12": 75, "14": 3000,
-                          "31": 3000, "33": 2500, "34": 2500, "35": 2500},
+  "pr_only_item_prices": {
+    "2": 250,
+    "4": 1000,
+    "9": 1500,
+    "11": 75,
+    "12": 75,
+    "14": 3000,
+    "31": 3000,
+    "33": 2500,
+    "34": 2500,
+    "35": 2500
+  },
   "bottled_faerie_price": "nes",
   "shop_stock": "nes",
-
   "formation_weights": "nes",
-  "peninsula_south_river": "restore"
+  "peninsula_south_river": "restore",
+  "encounter_rate": "nes",
+  "treasure_chests": "nes",
+  "monster_ai": "nes"
 }

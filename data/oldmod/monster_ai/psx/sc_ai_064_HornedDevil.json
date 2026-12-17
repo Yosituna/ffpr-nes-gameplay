@@ -1,0 +1,239 @@
+{
+  "Name" : "BattleAI-monster-Horned Devil",
+  "Title": {
+    "main": "ホーンデビルAIスクリプト"
+  },
+  "EntryPoint" : 0,
+  "Count" : 1,
+    "Mnemonics": [
+        {
+            "label": "0000",
+            "mnemonic": "Nop",
+            "comment": "ジャンプ先"
+        },
+        {
+            "label": "0001",
+            "mnemonic": "SyncAI",
+            "operands": {
+                "iValues": [ 34 ]
+            },
+            "comment": "行動準備が可能になるまでこのステップで待機"
+        },
+        {
+            "label": "0002",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 0 ]
+            },
+            "comment": "行動テーブル始め"
+        },
+        {
+            "label": "0003",
+            "mnemonic": "Act",
+            "operands": {
+                "iValues": [ 1, 7760 ],
+                "rValues": [ 50, 50 ],
+                "comment": "Chance for attack/spell"
+            }
+        },
+        {
+            "label": "0004",
+            "mnemonic": "EndTable",
+            "comment": "行動テーブル終わり"
+        },
+        {
+            "label": "0005",
+            "mnemonic": "IsRecevieAbility",
+            "operands": {
+                "iValues": [ 7760, 7 ],
+                "comment": "Jump to spells"
+            }
+        },
+        {
+            "label": "0006",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0007",
+            "mnemonic": "Nop",
+            "comment": "Spells jump point"
+        },
+        {"label": "0008","mnemonic": "IsMyCondition","operands": {"iValues": [ 7763, 16 ],
+            "comment": "Jump to spell 2"}},
+        {"label": "0009","mnemonic": "IsMyCondition","operands": {"iValues": [ 7764, 22 ],
+            "comment": "Jump to spell 3"}},
+        {"label": "0010","mnemonic": "IsMyCondition","operands": {"iValues": [ 7765, 28 ],
+            "comment": "Jump to spell 4"}},
+        {
+            "label": "0011",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 1 ]
+            },
+            "comment": "Spell 1 table"
+        },
+        {
+            "label": "0012",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 9 ]
+            },
+            "comment": "Spell 1: Fire"
+        },
+        {
+            "label": "0013",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7763 ]
+            },
+            "comment": "Cycle to spell 2"
+        },
+        {
+            "label": "0014",
+            "mnemonic": "EndTable",
+            "comment": "Spell 1 table end"
+        },
+        {
+            "label": "0015",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0016",
+            "mnemonic": "Nop",
+            "comment": "Spell 2 jump point"
+        },
+        {
+            "label": "0017",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 2 ]
+            },
+            "comment": "Spell 2 table"
+        },
+        {
+            "label": "0018",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 27 ]
+            },
+            "comment": "Spell 2: Hold"
+        },
+        {
+            "label": "0019",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7764 ]
+            },
+            "comment": "Cycle to spell 3"
+        },
+        {
+            "label": "0020",
+            "mnemonic": "EndTable",
+            "comment": "Spell 2 table end"
+        },
+        {
+            "label": "0021",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0022",
+            "mnemonic": "Nop",
+            "comment": "Spell 3 jump point"
+        },
+        {
+            "label": "0023",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 3 ]
+            },
+            "comment": "Spell 3 table"
+        },
+        {
+            "label": "0024",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 25 ]
+            },
+            "comment": "Spell 3: Fira"
+        },
+        {
+            "label": "0025",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7765 ]
+            },
+            "comment": "Cycle to spell 4"
+        },
+        {
+            "label": "0026",
+            "mnemonic": "EndTable",
+            "comment": "Spell 3 table end"
+        },
+        {
+            "label": "0027",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0028",
+            "mnemonic": "Nop",
+            "comment": "Spell 4 jump point"
+        },
+        {
+            "label": "0029",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 4 ]
+            },
+            "comment": "Spell 4 table"
+        },
+        {
+            "label": "0030",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 9 ]
+            },
+            "comment": "Spell 4: Fire"
+        },
+        {
+            "label": "0031",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7762 ]
+            },
+            "comment": "Cycle to spell 1"
+        },
+        {
+            "label": "0032",
+            "mnemonic": "EndTable",
+            "comment": "Spell 4 table end"
+        },
+        {
+            "label": "0033",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0034",
+            "mnemonic": "Nop",
+            "comment": "バトル終了"
+        },
+        {
+            "label": "0035",
+            "mnemonic": "Exit"
+        }
+    ]
+}

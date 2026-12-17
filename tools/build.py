@@ -14,6 +14,7 @@ so the mod layers cleanly over the game's own data and other partial mods.
 import argparse
 import collections
 import csv
+import glob
 import io
 import json
 import os
@@ -227,6 +228,17 @@ def build_spells(T, p, items):
     if p['status_elements'] == 'nes':
         ab.set(SPELL_MAP[9], attribute_id=5)    # MUTE: Status
         ab.set(SPELL_MAP[28], attribute_id=0)   # SLP2: none
+    if p.get('sabr_hit') == 'nes':
+        # SABR's condition (20) uses parameter group 1: +16 attack (param 10), +10 hit% (param 16).
+        pg = T['parameter_group']
+        for rid, r in pg.rows.items():
+            if r['group_id'] == '1' and r['parameter_id'] == '16':
+                pg.set(rid, value=0)
+    if p.get('arub_elements') == 'nes':
+        # ARUB (condition 26): NES resists Earth, Death and Status only (not Poison/Stone, Time).
+        groups = Groups(T['attribute_group'], ['attribute_id', 'type_id'])
+        gid = groups.get({(4, ATTR_TYPE_RESIST), (8, ATTR_TYPE_RESIST), (5, ATTR_TYPE_RESIST)})
+        T['condition'].set(26, attribute_group_id=gid)
 
 
 # ---------------------------------------------------------------- leveling
@@ -362,13 +374,100 @@ def build_encounters(T, p):
         apply_rows(T['monster_set'], load_partial('data/oldmod/monster_set.csv'))
     if p['peninsula_south_river'] == 'restore':
         apply_rows(T['encount_area'], load_partial('data/oldmod/encount_area.csv'))
+    if p.get('encounter_rate') == 'nes':
+        # NES averages: about 26 steps on the overworld (11-49) and 32 in dungeons (11-46 at 8/256).
+        # PR counts down a random 150-200 (overworld) or 100-150 (dungeon) counter by subtract_steps.
+        # Sea and the Temple of Fiends revisited rate are left as PR until checked in game.
+        mp = T['map']
+        for rid, r in mp.rows.items():
+            step = int(r['subtract_steps'])
+            if not step or (r['encount_area_grid_id'] == '0' and r['monster_set_id'] == '0'):
+                continue
+            nes_avg = 26 if r['required_steps_min'] == '150' else 32
+            mp.set(rid, required_steps_min=11 * step, required_steps_max=(2 * nes_avg - 11) * step)
 
 
 # ---------------------------------------------------------------- main
 
 TABLES = ['monster', 'species_group', 'attribute_group', 'weapon', 'armor', 'ability', 'exp_table',
           'game_constant_int', 'growth_curve', 'character_status', 'initialize_data', 'item',
-          'product', 'monster_set', 'encount_area']
+          'product', 'monster_set', 'encount_area', 'map', 'parameter_group', 'condition',
+          'condition_group', 'function', 'function_group']
+RES_MAP_REL = 'Assets/GameAssets/Serial/Res/Map'
+RES_AI_REL = 'Assets/GameAssets/Serial/Res/Battle/MonsterAI'
+
+
+# ---------------------------------------------------------------- chests and monster AI (Res assets)
+
+def entity_objects(node):
+    for layer in node.get('layers', []):
+        yield from layer.get('objects', []) or []
+        yield from entity_objects(layer)
+
+
+def build_chests(p, maps_export):
+    """NES chest contents (old mod's restores) applied to the current game's map files.
+    Returns {group: {key: json}} for the Magicite map groups that change."""
+    out = {}
+    if p.get('treasure_chests') != 'nes':
+        return out
+    if not maps_export:
+        sys.exit('treasure_chests=nes needs --maps (Magicite export of the map groups)')
+    wanted = load_json('data/oldmod/chests.json')
+    done = set()
+    for path in glob.glob(os.path.join(maps_export, '**', 'entity_default.json'), recursive=True):
+        sub = os.path.basename(os.path.dirname(path))           # Map_30101_1
+        mapdir = os.path.basename(os.path.dirname(os.path.dirname(path)))   # Map_30101
+        with open(path, encoding='utf-8-sig') as fh:
+            data = json.load(fh)
+        hit = False
+        for o in entity_objects(data):
+            props = {x['name']: x for x in o.get('properties', [])}
+            if props.get('object_type', {}).get('value') != 7 or 'content_id' not in props:
+                continue
+            k = f"{sub.lower()}|{props['flag_id']['value']}"
+            if k in wanted:
+                props['content_id']['value'] = wanted[k]['content_id']
+                props['content_num']['value'] = wanted[k]['content_num']
+                done.add(k)
+                hit = True
+        if hit:
+            out.setdefault(mapdir.lower(), {})[f'{sub}/entity_default'] = (f'{RES_MAP_REL}/{mapdir}/{sub}/entity_default', data)
+    missing = set(wanted) - done
+    if missing:
+        print('warning: chests not found in --maps:', sorted(missing))
+    return out
+
+
+def build_monster_ai(T, p):
+    """MussMuss's NES or PSX monster AI scripts plus the helper abilities/statuses they use."""
+    which = p.get('monster_ai', 'pr')
+    if which == 'pr':
+        return {}
+    for t in ('ability', 'condition', 'condition_group', 'function', 'function_group'):
+        apply_rows(T[t], load_partial(f'data/oldmod/ai_{t}.csv'))
+    files = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'data', 'oldmod', 'monster_ai', which, '*.json'))):
+        name = os.path.splitext(os.path.basename(path))[0]
+        with open(path, encoding='utf-8-sig') as fh:
+            files[name] = (f'{RES_AI_REL}/{name}', json.load(fh))
+    return {'monster_ai': files}
+
+
+def write_group(mod_dir, group, entries):
+    gdir = os.path.join(mod_dir, group)
+    keys, values = [], []
+    for key, (rel, data) in sorted(entries.items()):
+        dest = os.path.join(gdir, rel + '.json')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'w', encoding='utf-8') as fh:
+            json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+        keys.append(key)
+        values.append(rel)
+    os.makedirs(os.path.join(gdir, 'keys'), exist_ok=True)
+    with open(os.path.join(gdir, 'keys', 'Export.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'keys': keys, 'values': values}, fh, indent=2)
+    print(f'{group:20s} {len(keys):4d} files')
 
 
 def main():
@@ -376,6 +475,7 @@ def main():
     ap.add_argument('--export', required=True, help='Magicite export "master" folder')
     ap.add_argument('--profile', required=True)
     ap.add_argument('--out', default=os.path.join(ROOT, 'dist'))
+    ap.add_argument('--maps', help='Magicite export folder holding the map_XXXXX groups (for treasure_chests)')
     a = ap.parse_args()
 
     with open(a.profile, encoding='utf-8') as fh:
@@ -393,6 +493,8 @@ def main():
     build_leveling(T, p, nes_lev)
     build_items(T, p, nes_items)
     build_encounters(T, p)
+    res_groups = build_chests(p, a.maps)
+    res_groups.update(build_monster_ai(T, p))
 
     # Lay out the output like an install: unzip into the game folder (steamapps/common/FINAL FANTASY PR).
     mod_dir = os.path.join(a.out, 'FINAL FANTASY_Data', 'StreamingAssets', 'Magicite', p['mod_name'])
@@ -409,6 +511,8 @@ def main():
     # Same file name Magicite's own export uses; only the tables this mod changes are listed.
     with open(os.path.join(group_dir, 'keys', 'Export.json'), 'w', encoding='utf-8') as fh:
         json.dump({'keys': keys, 'values': values}, fh, indent=2)
+    for group, entries in sorted(res_groups.items()):
+        write_group(mod_dir, group, entries)
     print('wrote', mod_dir)
 
 

@@ -22,8 +22,11 @@ the PR behavior are listed in the profile too, so a profile reads as a complete 
 2. Run:
 
    ```
-   python3 tools/build.py --export "<MagiciteExport>/master" --profile profiles/nes.json --out dist
+   python3 tools/build.py --export "<MagiciteExport>/master" --maps "<MagiciteExport>" --profile profiles/nes.json --out dist
    ```
+
+   `--maps` points at the export folder holding the `map_XXXXX` groups; it is only needed when the
+   profile restores NES treasure chests.
 
 3. `dist/` is laid out like the game folder: copy (or zip) its `FINAL FANTASY_Data` folder into
    `steamapps/common/FINAL FANTASY PR`. The mod lands in `StreamingAssets/Magicite/<mod name>/master/`,
@@ -42,6 +45,8 @@ Only rows that change are written, as Magicite partial CSVs with the full header
   PR data, plus its NES shop stock per shop group (`shop_stock.json`): encounter weights, Peninsula of Power and South River encounter areas,
   starting stats and equipment, and hit%/magic defense growth. Ask the author before releasing
   anything built from these rows publicly.
+- `data/oldmod/chests.json` holds the old mod's 42 NES chest restores (keyed by map and flag id);
+  `data/oldmod/monster_ai/` and `ai_*.csv` hold MussMuss's NES and PSX AI scripts and their helper rows.
 - Monster AI scripts, if used, come from MussMuss's FF1 AI rewrite (via the old mod). Joseph will ask MussMuss before a public release.
 - `data/ps1easy/leveling.json` holds the Origins Easy Mode EXP and spell-charge tables from Red
   Scarlet's "Experience/Magic Levels Easy Mode-FF1" FAQ (GameFAQs, 2003). One FAQ typo is fixed:
@@ -60,7 +65,8 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 
 ## Not done yet
 
-- Buff spell amounts, encounter step frequency, treasure chests and monster AI scripts.
+- Sea encounter rate and the Temple of Fiends revisited rate (NES 3x) are left as PR until checked in game.
+- Morale-based fleeing (and a working FEAR) needs a BepInEx plugin; PR uses a flat 5% flee action.
 - Monk/Master unarmed formulas: PR's hardcoded formula uses Vitality, so with NES starting stats
   (VIT 20) an early Monk's fists beat Nunchaku. `plugin/NesMonkUnarmed` (BepInEx) restores
   Attack = Level x 2 unarmed and Defense = Level unarmored. Tested in game: working.

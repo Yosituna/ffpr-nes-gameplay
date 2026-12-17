@@ -1,0 +1,411 @@
+{
+  "Name" : "BattleAI-monster-Astos",
+  "Title": {
+    "main": "アストスAIスクリプト"
+  },
+  "EntryPoint" : 0,
+  "Count" : 1,
+    "Mnemonics": [
+        {
+            "label": "0000",
+            "mnemonic": "Nop",
+            "comment": "ジャンプ先"
+        },
+        {
+            "label": "0001",
+            "mnemonic": "SyncAI",
+            "operands": {
+                "iValues": [ 62 ]
+            },
+            "comment": "行動準備が可能になるまでこのステップで待機"
+        },
+        {
+            "label": "0002",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 0 ]
+            },
+            "comment": "行動テーブル始め"
+        },
+        {
+            "label": "0003",
+            "mnemonic": "Act",
+            "operands": {
+                "iValues": [ 1, 7760 ],
+                "rValues": [ 25, 75 ],
+                "comment": "Chance for attack/spell"
+            }
+        },
+        {
+            "label": "0004",
+            "mnemonic": "EndTable",
+            "comment": "行動テーブル終わり"
+        },
+        {
+            "label": "0005",
+            "mnemonic": "IsRecevieAbility",
+            "operands": {
+                "iValues": [ 7760, 7 ],
+                "comment": "Jump to spells"
+            }
+        },
+        {
+            "label": "0006",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0007",
+            "mnemonic": "Nop",
+            "comment": "Spells jump point"
+        },
+        {"label": "0008","mnemonic": "IsMyCondition","operands": {"iValues": [ 7763, 20 ],
+            "comment": "Jump to spell 2"}},
+        {"label": "0009","mnemonic": "IsMyCondition","operands": {"iValues": [ 7764, 26 ],
+            "comment": "Jump to spell 3"}},
+        {"label": "0010","mnemonic": "IsMyCondition","operands": {"iValues": [ 7765, 32 ],
+            "comment": "Jump to spell 4"}},
+        {"label": "0011","mnemonic": "IsMyCondition","operands": {"iValues": [ 7766, 38 ],
+            "comment": "Jump to spell 5"}},
+        {"label": "0012","mnemonic": "IsMyCondition","operands": {"iValues": [ 7767, 44 ],
+            "comment": "Jump to spell 6"}},
+        {"label": "0013","mnemonic": "IsMyCondition","operands": {"iValues": [ 7768, 50 ],
+            "comment": "Jump to spell 7"}},
+        {"label": "0014","mnemonic": "IsMyCondition","operands": {"iValues": [ 7769, 56 ],
+            "comment": "Jump to spell 8"}},
+        {
+            "label": "0015",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 1 ]
+            },
+            "comment": "Spell 1 table"
+        },
+        {
+            "label": "0016",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 51 ]
+            },
+            "comment": "Spell 1: Death"
+        },
+        {
+            "label": "0017",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7763 ]
+            },
+            "comment": "Cycle to spell 2"
+        },
+        {
+            "label": "0018",
+            "mnemonic": "EndTable",
+            "comment": "Spell 1 table end"
+        },
+        {
+            "label": "0019",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0020",
+            "mnemonic": "Nop",
+            "comment": "Spell 2 jump point"
+        },
+        {
+            "label": "0021",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 2 ]
+            },
+            "comment": "Spell 2 table"
+        },
+        {
+            "label": "0022",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 44 ]
+            },
+            "comment": "Spell 2: Slowra"
+        },
+        {
+            "label": "0023",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7764 ]
+            },
+            "comment": "Cycle to spell 3"
+        },
+        {
+            "label": "0024",
+            "mnemonic": "EndTable",
+            "comment": "Spell 2 table end"
+        },
+        {
+            "label": "0025",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0026",
+            "mnemonic": "Nop",
+            "comment": "Spell 3 jump point"
+        },
+        {
+            "label": "0027",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 3 ]
+            },
+            "comment": "Spell 3 table"
+        },
+        {
+            "label": "0028",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 35 ]
+            },
+            "comment": "Spell 3: Haste"
+        },
+        {
+            "label": "0029",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7765 ]
+            },
+            "comment": "Cycle to spell 4"
+        },
+        {
+            "label": "0030",
+            "mnemonic": "EndTable",
+            "comment": "Spell 3 table end"
+        },
+        {
+            "label": "0031",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0032",
+            "mnemonic": "Nop",
+            "comment": "Spell 4 jump point"
+        },
+        {
+            "label": "0033",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 4 ]
+            },
+            "comment": "Spell 4 table"
+        },
+        {
+            "label": "0034",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 25 ]
+            },
+            "comment": "Spell 4: Fira"
+        },
+        {
+            "label": "0035",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7766 ]
+            },
+            "comment": "Cycle to spell 5"
+        },
+        {
+            "label": "0036",
+            "mnemonic": "EndTable",
+            "comment": "Spell 4 table end"
+        },
+        {
+            "label": "0037",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0038",
+            "mnemonic": "Nop",
+            "comment": "Spell 5 jump point"
+        },
+        {
+            "label": "0039",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 5 ]
+            },
+            "comment": "Spell 5 table"
+        },
+        {
+            "label": "0040",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 26 ]
+            },
+            "comment": "Spell 5: Thundara"
+        },
+        {
+            "label": "0041",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7767 ]
+            },
+            "comment": "Cycle to spell 6"
+        },
+        {
+            "label": "0042",
+            "mnemonic": "EndTable",
+            "comment": "Spell 5 table end"
+        },
+        {
+            "label": "0043",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0044",
+            "mnemonic": "Nop",
+            "comment": "Spell 6 jump point"
+        },
+        {
+            "label": "0045",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 6 ]
+            },
+            "comment": "Spell 6 table"
+        },
+        {
+            "label": "0046",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 20 ]
+            },
+            "comment": "Spell 6: Slow"
+        },
+        {
+            "label": "0047",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7768 ]
+            },
+            "comment": "Cycle to spell 7"
+        },
+        {
+            "label": "0048",
+            "mnemonic": "EndTable",
+            "comment": "Spell 6 table end"
+        },
+        {
+            "label": "0049",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0050",
+            "mnemonic": "Nop",
+            "comment": "Spell 7 jump point"
+        },
+        {
+            "label": "0051",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 7 ]
+            },
+            "comment": "Spell 7 table"
+        },
+        {
+            "label": "0052",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 19 ]
+            },
+            "comment": "Spell 7: Dark"
+        },
+        {
+            "label": "0053",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7769 ]
+            },
+            "comment": "Cycle to spell 8"
+        },
+        {
+            "label": "0054",
+            "mnemonic": "EndTable",
+            "comment": "Spell 7 table end"
+        },
+        {
+            "label": "0055",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0056",
+            "mnemonic": "Nop",
+            "comment": "Spell 8 jump point"
+        },
+        {
+            "label": "0057",
+            "mnemonic": "StartTable",
+            "operands": {
+                "iValues": [ 8 ]
+            },
+            "comment": "Spell 8 table"
+        },
+        {
+            "label": "0058",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 11 ]
+            },
+            "comment": "Spell 8: Sleep"
+        },
+        {
+            "label": "0059",
+            "mnemonic": "CounterAct",
+            "operands": {
+                "iValues": [ 7762 ]
+            },
+            "comment": "Cycle to spell 1"
+        },
+        {
+            "label": "0060",
+            "mnemonic": "EndTable",
+            "comment": "Spell 8 table end"
+        },
+        {
+            "label": "0061",
+            "mnemonic": "JumpBattleAI",
+            "operands": {
+                "iValues": [ 0 ]
+            }
+        },
+        {
+            "label": "0062",
+            "mnemonic": "Nop",
+            "comment": "バトル終了"
+        },
+        {
+            "label": "0063",
+            "mnemonic": "Exit"
+        }
+    ]
+}

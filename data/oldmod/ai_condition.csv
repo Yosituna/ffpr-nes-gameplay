@@ -1,0 +1,11 @@
+id,condition_type,system_type,resistance_decision,overlapped_type,invalid_type,target_type,until_type,until_value,rate_type1,rate_value1,rate_type2,rate_value2,parameter_group_id,attribute_group_id,condition_group_id,species_group_id,recovery_invalid,attack_target,game_over_target,state_cover_unavailable,mes_id_name,mes_id_description,erase_condition_group_id,icon_id,battle_effect_asset_id,battle_effect_shadow_cloning,damage_number,field_se_asset_id
+7763,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7764,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7765,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7766,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7767,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7768,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7769,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7771,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7772,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
+7773,0,4,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,None,None,1,0,0,0,0,0
