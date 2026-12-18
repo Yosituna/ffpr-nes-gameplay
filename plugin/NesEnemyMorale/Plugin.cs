@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -30,7 +31,7 @@ namespace NesEnemyMorale
     public class Plugin : BasePlugin
     {
         public const string Guid = "yoshitsune.ff1pr.nesenemymorale";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         internal static ManualLogSource Logger;
         internal static ConfigEntry<bool> Enabled;
@@ -39,6 +40,10 @@ namespace NesEnemyMorale
         internal static ConfigEntry<bool> LogRolls;
 
         // NES morale by PR monster id (id = NES enemy index + 1; 129 is PR's second Vampire).
+        // Morale by monster id, loaded from BepInEx/config/nes_enemy_morale.csv (written with the
+        // NES defaults on first run). Monsters not listed keep the game's own behavior.
+        internal static readonly Dictionary<int, int> MoraleById = new Dictionary<int, int>();
+
         internal static readonly int[] Morale =
         {
             0, 106, 120, 105, 108, 120, 200, 134, 200, 200, 136, 200, 200, 110, 142, 200,
@@ -52,6 +57,28 @@ namespace NesEnemyMorale
             255, 200
         };
 
+        private static void LoadMorale()
+        {
+            string path = Path.Combine(Paths.ConfigPath, "nes_enemy_morale.csv");
+            if (!File.Exists(path))
+            {
+                using (var w = new StreamWriter(path))
+                {
+                    w.WriteLine("monster_id,morale");
+                    for (int id = 1; id < Morale.Length; id++) w.WriteLine($"{id},{Morale[id]}");
+                }
+                Logger.LogInfo($"Wrote default NES morale table to {path}");
+            }
+            foreach (var line in File.ReadAllLines(path))
+            {
+                var parts = line.Split(',');
+                if (parts.Length < 2) continue;
+                if (int.TryParse(parts[0].Trim(), out int id) && int.TryParse(parts[1].Trim(), out int m))
+                    MoraleById[id] = m;
+            }
+            Logger.LogInfo($"Loaded morale for {MoraleById.Count} monsters from {path}");
+        }
+
         public override void Load()
         {
             Logger = Log;
@@ -59,6 +86,7 @@ namespace NesEnemyMorale
             FleeAbilityId = Config.Bind("Fleeing", "FleeAbilityId", 95, "Ability an enemy uses to run away.");
             FearAmount = Config.Bind("Fleeing", "FearAmount", 40, "Morale lost to each FEAR hit (NES: 40).");
             LogRolls = Config.Bind("Debug", "LogRolls", false, "Log every morale check to the BepInEx console.");
+            LoadMorale();
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"NES Enemy Morale {Version} loaded");
         }
@@ -135,14 +163,14 @@ namespace NesEnemyMorale
                     Monster monster = unit?.GetMonster();
                     if (monster == null) return;
                     int id = monster.Id;
-                    if (id <= 0 || id >= Plugin.Morale.Length) return;
+                    if (!Plugin.MoraleById.TryGetValue(id, out int baseMorale)) return;
 
                     // Vanilla FEAR (function 27, value 40) already raises the target's TemporaryFear;
                     // that is the morale loss. Our own tally is a fallback in case it stays at 0.
                     fearLoss.TryGetValue(ParamKey(unit), out int tally);
                     int temp = unit.BattleUnitDataInfo?.Parameter?.TemporaryFear ?? 0;
                     int lost = Math.Max(temp, tally);
-                    int morale = Math.Max(0, Plugin.Morale[id] - lost);
+                    int morale = Math.Max(0, baseMorale - lost);
                     int lv = LeaderLevel();
                     int roll = rng.Next(0, 51);
                     bool runs = morale - 2 * lv + roll < 80;

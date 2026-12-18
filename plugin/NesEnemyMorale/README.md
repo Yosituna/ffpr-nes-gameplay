@@ -10,6 +10,9 @@ battle. When the check fails, the enemy's action becomes PR's flee ability (95) 
 Pair it with the NES or PSX monster AI scripts in the Magicite mod: they have no flee action, so
 the morale check is the only way enemies run. With PR's own scripts, their flat 5% flee stays too.
 
+Morale values live in `BepInEx/config/nes_enemy_morale.csv` (`monster_id,morale`), written with the NES
+defaults on first run. Edit it or add rows for mod-added monsters; unlisted monsters keep PR behavior.
+
 It patches `ActSelectEnemy.SetActData`, `FearFunction.Calc` and `ActSelect.Init`. Settings
 (including a `LogRolls` switch that prints every check) are in
 `BepInEx/config/yoshitsune.ff1pr.nesenemymorale.cfg`.
