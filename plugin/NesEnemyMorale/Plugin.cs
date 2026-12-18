@@ -31,13 +31,14 @@ namespace NesEnemyMorale
     public class Plugin : BasePlugin
     {
         public const string Guid = "yoshitsune.ff1pr.nesenemymorale";
-        public const string Version = "1.1.0";
+        public const string Version = "1.2.0";
 
         internal static ManualLogSource Logger;
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<int> FleeAbilityId;
         internal static ConfigEntry<int> FearAmount;
         internal static ConfigEntry<bool> LogRolls;
+        internal static ConfigEntry<bool> FleeAlwaysWorks;
 
         // NES morale by PR monster id (id = NES enemy index + 1; 129 is PR's second Vampire).
         // Morale by monster id, loaded from BepInEx/config/nes_enemy_morale.csv (written with the
@@ -85,6 +86,7 @@ namespace NesEnemyMorale
             Enabled = Config.Bind("Fleeing", "Enabled", true, "Enemies flee by the NES morale check.");
             FleeAbilityId = Config.Bind("Fleeing", "FleeAbilityId", 95, "Ability an enemy uses to run away.");
             FearAmount = Config.Bind("Fleeing", "FearAmount", 40, "Morale lost to each FEAR hit (NES: 40).");
+            FleeAlwaysWorks = Config.Bind("Fleeing", "FleeAlwaysWorks", true, "An enemy's flee never fails (NES). PR's flee can 'miss'.");
             LogRolls = Config.Bind("Debug", "LogRolls", false, "Log every morale check to the BepInEx console.");
             LoadMorale();
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
@@ -143,6 +145,25 @@ namespace NesEnemyMorale
                     fearLoss.TryGetValue(key, out int lost);
                     fearLoss[key] = lost + Plugin.FearAmount.Value;
                     if (Plugin.LogRolls.Value) Plugin.Logger.LogInfo($"FEAR: morale -{Plugin.FearAmount.Value} (total -{fearLoss[key]})");
+                }
+                catch (Exception e) { Guard(e); }
+            }
+        }
+
+        // PR's flee function decides success here; on NES an enemy that runs always gets away.
+        [HarmonyPatch(typeof(BattleFucntion16), "IsEscape")]
+        internal static class FleeSucceeds
+        {
+            [HarmonyPostfix]
+            static void Postfix(BattleFucntion16 __instance, ref bool __result)
+            {
+                try
+                {
+                    if (__result || !Plugin.FleeAlwaysWorks.Value) return;
+                    BattleUnitData user = __instance.battleActData?.AttackUnitData;
+                    if (user == null || user.TryCast<BattleEnemyData>() == null) return;
+                    __result = true;
+                    if (Plugin.LogRolls.Value) Plugin.Logger.LogInfo("Enemy flee would have failed; forced to succeed");
                 }
                 catch (Exception e) { Guard(e); }
             }

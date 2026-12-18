@@ -13,7 +13,9 @@ the morale check is the only way enemies run. With PR's own scripts, their flat 
 Morale values live in `BepInEx/config/nes_enemy_morale.csv` (`monster_id,morale`), written with the NES
 defaults on first run. Edit it or add rows for mod-added monsters; unlisted monsters keep PR behavior.
 
-It patches `ActSelectEnemy.SetActData`, `FearFunction.Calc` and `ActSelect.Init`. Settings
+An enemy flee always succeeds (`FleeAlwaysWorks`), as on NES; PR's flee function can otherwise "miss".
+
+It patches `BattleFucntion16.IsEscape`, `ActSelectEnemy.SetActData`, `FearFunction.Calc` and `ActSelect.Init`. Settings
 (including a `LogRolls` switch that prints every check) are in
 `BepInEx/config/yoshitsune.ff1pr.nesenemymorale.cfg`.
 
