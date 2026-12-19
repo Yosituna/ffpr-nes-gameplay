@@ -375,6 +375,9 @@ def build_shop_stock(prod, wanted):
 def build_encounters(T, p):
     if p['formation_weights'] == 'nes':
         apply_rows(T['monster_set'], load_partial('data/oldmod/monster_set.csv'))
+        # The old mod's monster_set rows point at NES formations PR lacks (parties 831+) and at
+        # parties whose enemy counts it changed to NES-possible ones; port those parties too.
+        apply_rows(T['monster_party'], load_partial('data/oldmod/monster_party.csv'))
     if p['peninsula_south_river'] == 'restore':
         apply_rows(T['encount_area'], load_partial('data/oldmod/encount_area.csv'))
     if p.get('encounter_rate') == 'nes':
@@ -394,7 +397,7 @@ def build_encounters(T, p):
 
 TABLES = ['monster', 'species_group', 'attribute_group', 'weapon', 'armor', 'ability', 'exp_table',
           'game_constant_int', 'growth_curve', 'character_status', 'initialize_data', 'item',
-          'product', 'monster_set', 'encount_area', 'map', 'parameter_group', 'condition',
+          'product', 'monster_set', 'monster_party', 'encount_area', 'map', 'parameter_group', 'condition',
           'condition_group', 'function', 'function_group']
 RES_MAP_REL = 'Assets/GameAssets/Serial/Res/Map'
 RES_AI_REL = 'Assets/GameAssets/Serial/Res/Battle/MonsterAI'
