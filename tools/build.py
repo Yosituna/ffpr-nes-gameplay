@@ -381,23 +381,65 @@ def build_encounters(T, p):
     if p['peninsula_south_river'] == 'restore':
         apply_rows(T['encount_area'], load_partial('data/oldmod/encount_area.csv'))
     if p.get('encounter_rate') == 'nes':
-        # NES averages: about 26 steps on the overworld (11-49) and 32 in dungeons (11-46 at 8/256).
-        # PR counts down a random 150-200 (overworld) or 100-150 (dungeon) counter by subtract_steps.
-        # Sea and the Temple of Fiends revisited rate are left as PR until checked in game.
-        mp = T['map']
-        for rid, r in mp.rows.items():
-            step = int(r['subtract_steps'])
-            if not step or (r['encount_area_grid_id'] == '0' and r['monster_set_id'] == '0'):
-                continue
-            nes_avg = 26 if r['required_steps_min'] == '150' else 32
-            mp.set(rid, required_steps_min=11 * step, required_steps_max=(2 * nes_avg - 11) * step)
+        build_nes_encounter_rate(T, p)
+
+
+# NES battle chance per step, out of 256 (Entroper disassembly: bank 0F @Fighting for the
+# overworld and ship, lut_BattleRates for the rest). PR map ids for the maps that differ from 8/256.
+NES_RATE_OVERWORLD = 10
+NES_RATE_SHIP = 3
+NES_RATE_DUNGEON = 8
+NES_RATE_BY_MAP = {
+    112: 24,  # Sky Castle 5F (WarMech floor), Map_30111_5
+    116: 9,   # Temple of Fiends revisited, Earth floor, Map_30121_4
+    117: 10,  # Fire floor, Map_30121_5
+    118: 11,  # Water floor, Map_30121_6
+    119: 12,  # Air floor, Map_30121_7
+    120: 1,   # Chaos floor, Map_30121_8
+}
+SEA_FOOT_ID = 10   # foot_information id of sea tiles (encount_area foot10 = the sea monster set)
+STEP_UNIT = 10     # counter units taken off per step, used for every map and every land terrain
+
+
+def nes_step_range(rate):
+    """PR picks a uniform counter in [min, max]; match the NES average of 256/rate steps."""
+    avg = 256 / rate
+    lo = max(1, round(0.42 * avg))
+    return lo, round(2 * avg - lo)
+
+
+def build_nes_encounter_rate(T, p):
+    # PR counts a random required_steps_min..max counter down by subtract_steps per step. Which of
+    # map.subtract_steps and foot_information.subtract_steps (per terrain) the game uses is not
+    # visible from the interop assemblies, so both get the same unit and only the sea differs.
+    mp = T['map']
+    for rid, r in mp.rows.items():
+        if not int(r['subtract_steps']) or (r['encount_area_grid_id'] == '0' and r['monster_set_id'] == '0'):
+            continue
+        if int(rid) in NES_RATE_BY_MAP:
+            rate = NES_RATE_BY_MAP[int(rid)]
+        elif r['encount_area_grid_id'] != '0':
+            rate = NES_RATE_OVERWORLD
+        else:
+            rate = NES_RATE_DUNGEON
+        lo, hi = nes_step_range(rate)
+        mp.set(rid, required_steps_min=lo * STEP_UNIT, required_steps_max=hi * STEP_UNIT,
+               subtract_steps=STEP_UNIT)
+    foot = T['foot_information']
+    ow_lo, ow_hi = nes_step_range(NES_RATE_OVERWORLD)
+    sea_step = STEP_UNIT
+    if p.get('sea_encounter_rate') == 'nes':
+        # Ship battles at 3/256 instead of 10/256: take fewer units off per sea step.
+        sea_step = round(STEP_UNIT * NES_RATE_SHIP / NES_RATE_OVERWORLD)
+    for rid in foot.rows:
+        foot.set(rid, subtract_steps=sea_step if int(rid) == SEA_FOOT_ID else STEP_UNIT)
 
 
 # ---------------------------------------------------------------- main
 
 TABLES = ['monster', 'species_group', 'attribute_group', 'weapon', 'armor', 'ability', 'exp_table',
           'game_constant_int', 'growth_curve', 'character_status', 'initialize_data', 'item',
-          'product', 'monster_set', 'monster_party', 'encount_area', 'map', 'parameter_group', 'condition',
+          'product', 'monster_set', 'monster_party', 'encount_area', 'map', 'foot_information', 'parameter_group', 'condition',
           'condition_group', 'function', 'function_group']
 RES_MAP_REL = 'Assets/GameAssets/Serial/Res/Map'
 RES_AI_REL = 'Assets/GameAssets/Serial/Res/Battle/MonsterAI'

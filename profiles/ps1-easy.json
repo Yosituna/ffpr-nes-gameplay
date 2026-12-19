@@ -42,6 +42,7 @@
   "formation_weights": "nes",
   "peninsula_south_river": "restore",
   "encounter_rate": "nes",
+  "sea_encounter_rate": "nes",
   "treasure_chests": "nes",
   "monster_ai": "psx",
   "enemy_flee": "always",

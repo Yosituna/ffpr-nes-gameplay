@@ -65,7 +65,10 @@ Only rows that change are written, as Magicite partial CSVs with the full header
 
 ## Not done yet
 
-- Sea encounter rate and the Temple of Fiends revisited rate (NES 3x) are left as PR until checked in game.
+- Encounter rates follow the NES per-step chances: overworld 10/256, dungeons 8/256, Sky Castle 5F 24/256, the Temple of Fiends
+  revisited Earth/Fire/Water/Air floors 9-12/256 and the Chaos floor 1/256. The ship's 3/256 is done by giving sea tiles
+  (foot_information id 10) a smaller step value. Whether the game reads that per-terrain value is still to be confirmed in game;
+  if sea battles stay as frequent as on land, it needs a plugin.
 - Morale-based fleeing and FEAR: `plugin/NesEnemyMorale` (BepInEx). Tested in game: morale checks and FEAR work.
 - Monk/Master unarmed formulas: PR's hardcoded formula uses Vitality, so with NES starting stats
   (VIT 20) an early Monk's fists beat Nunchaku. `plugin/NesMonkUnarmed` (BepInEx) restores
