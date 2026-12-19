@@ -10,8 +10,8 @@ re-editing CSVs by hand.
 | Profile | What it is |
 |---|---|
 | `profiles/nes.json` | NES values with the bugs fixed: NES monster types, elements, stats and boss HP; NES EXP curve, level cap 50, growth, starting stats and gil; NES prices and shop stock; NES encounter weights |
-| `profiles/ps1-normal.json` | Same, but with Origins Normal Mode boss HP (Warmech, fiends and Chaos doubled) |
-| `profiles/ps1-easy.json` | PS1 Normal plus Origins Easy Mode leveling: Easy EXP curve, Easy spell charges (cap 99, Knight and Ninja included) and level cap 99. Easy Mode prices are not changed yet |
+| `profiles/ps1-normal.json` | Same, but with Origins Normal Mode boss HP (Warmech, fiends and Chaos doubled; Vampire stays 156) |
+| `profiles/ps1-easy.json` | PS1 Normal plus Origins Easy Mode leveling: Easy EXP curve, Easy spell charges (cap 99, Knight and Ninja included) and level cap 99. Vampire 280 HP. Easy Mode prices are not changed yet |
 
 Every option in a profile is one of the numbered choices in the design pick-list. Choices that kept
 the PR behavior are listed in the profile too, so a profile reads as a complete record.
